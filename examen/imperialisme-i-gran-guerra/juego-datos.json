@@ -1,0 +1,1354 @@
+{
+  "meta": {
+    "id": "imperialisme-gran-guerra-t5",
+    "titulo": "La guerra que va canviar el món",
+    "tituloPartido": [
+      "La guerra que",
+      "va canviar el món"
+    ],
+    "eyebrow": "Tema 5 · Imperialisme i Gran Guerra · 1870 — 1923",
+    "subtitulo": "Imperis colonials, Primera Guerra Mundial, Revolució Russa i la pau de Versalles",
+    "intro": "Ets corresponsal de guerra i la redacció et paga per paraula. Verifica cada notícia, supera els 8 nivells i fes-te historiador de la Gran Guerra!",
+    "idioma": "ca",
+    "icono": "🪖"
+  },
+  "tema": {
+    "colores": {
+      "fondo": "#1a1c14",
+      "superficie": "#ebe2cb",
+      "texto": "#1c1a14",
+      "textoSuave": "#575041",
+      "textoClaro": "#ebe2cb",
+      "acento": "#a0261d",
+      "oro": "#c2a055",
+      "acierto": "#3b6531",
+      "fallo": "#a0261d"
+    },
+    "fuentes": {
+      "display": "'Big Shoulders Stencil Display', 'Stencil', Impact, sans-serif",
+      "texto": "'Source Serif 4', Georgia, 'Times New Roman', serif",
+      "mono": "'IBM Plex Mono', ui-monospace, Consolas, monospace"
+    },
+    "googleFonts": "https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700;800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=IBM+Plex+Mono:wght@400;600&display=swap",
+    "duotono": [
+      "#1a1c14",
+      "#ebe2cb"
+    ],
+    "motivo": {
+      "patron": "rejilla",
+      "sello": "Premsa de guerra · Front occidental · 1914-1918",
+      "monograma": "GG"
+    },
+    "numeracion": "romana",
+    "confeti": [
+      "#a0261d",
+      "#c2a055",
+      "#ebe2cb",
+      "#6b7046"
+    ],
+    "imagenes": {
+      "portada": {
+        "archivo": "imagenes/portada.jpg",
+        "titulo": "Infanteria australiana amb màscares antigàs, Ieper",
+        "autor": "Frank Hurley",
+        "anio": "1917",
+        "licencia": "Public domain",
+        "fuente": "https://commons.wikimedia.org/wiki/File:Australian_infantry_small_box_respirators_Ypres_1917.jpg"
+      }
+    }
+  },
+  "textos": {
+    "inicio": "Inici",
+    "niveles": "Nivells",
+    "nivel": "Nivell",
+    "logros": "Assoliments",
+    "apuntes": "Apunts",
+    "indice": "Índex",
+    "jugar": "Envia la primera crònica",
+    "continuar": "Continua al front",
+    "moneda": "paraules",
+    "serie": "Telegrama nº",
+    "puntos": "punts",
+    "preguntas": "preguntes",
+    "estrellas": "estrelles",
+    "nivelesSuperados": "nivells superats",
+    "rangoActual": "Rang actual",
+    "sinRango": "Sense credencial de premsa",
+    "siguienteRango": "Proper rang",
+    "rangoMaximo": "Ets historiador de la Gran Guerra!",
+    "reiniciar": "Reinicia el progrés",
+    "confirmarReinicio": "Segur que vols esborrar tot el progrés? Tornaràs a començar sense cap crònica publicada.",
+    "bloqueado": "Supera el nivell anterior per desbloquejar-lo",
+    "mejor": "millor",
+    "ayudaMapa": "Vuit nivells, dels imperis colonials a la pau de Versalles. Aprova cada nivell amb un 60% per obrir el següent.",
+    "dificultad": {
+      "facil": "Fàcil",
+      "media": "Mitjana",
+      "dificil": "Difícil"
+    },
+    "salir": "Surt",
+    "confirmarSalir": "Vols sortir? Perdràs aquesta partida.",
+    "siguiente": "Següent",
+    "verResultado": "Veure resultat",
+    "selloAcierto": "Verificat",
+    "selloFallo": "Censurat",
+    "mensajesAcierto": [
+      "Notícia confirmada!",
+      "Telegrama enviat a la redacció!",
+      "Això va a la portada!",
+      "Crònica impecable!",
+      "La redacció aplaudeix!"
+    ],
+    "mensajesFallo": [
+      "El censor ho ha ratllat...",
+      "Font no confirmada: repassa els apunts",
+      "Aquesta notícia no és certa",
+      "Telegrama perdut... torna-ho a provar",
+      "Revisa la llibreta i endavant!"
+    ],
+    "laCorrectaEra": "La correcta era",
+    "nivelPerfecto": "Exclusiva perfecta! Zero errors!",
+    "nivelSuperado": "Nivell superat!",
+    "nivelNoSuperado": "Gairebé ho tens!",
+    "aciertos": "encerts",
+    "nuevoRecord": "Nou rècord!",
+    "necesitas": "Necessites un 60% d'encerts per superar el nivell. Repassa i torna-ho a provar!",
+    "desbloqueado": "Nou nivell desbloquejat",
+    "nuevoRango": "Nou rang",
+    "repetir": "Repeteix",
+    "siguienteNivel": "Següent nivell",
+    "repasa": "Repassa aquestes preguntes",
+    "consigue": "Aconsegueix el",
+    "delTotal": "de les paraules totals",
+    "logroDesbloqueado": "Assoliment desbloquejat",
+    "silenciar": "Silencia el so",
+    "activarSonido": "Activa el so",
+    "creditos": "Crèdits de les imatges",
+    "textoCreditos": "Totes les imatges són de domini públic de Wikimedia Commons. S'hi indica l'autor, l'any (quan se sap amb seguretat) i la llicència declarada a Commons.",
+    "fuenteImagen": "Veure a Wikimedia Commons"
+  },
+  "rangos": [
+    {
+      "nombre": "Aprenent de cronista",
+      "icono": "📝",
+      "umbral": 0.1,
+      "descripcion": "Primeres notes a la llibreta. Aconsegueix el 10% de les paraules."
+    },
+    {
+      "nombre": "Corresponsal",
+      "icono": "📰",
+      "umbral": 0.3,
+      "descripcion": "Ja envies cròniques des de l'estranger. Aconsegueix el 30% de les paraules."
+    },
+    {
+      "nombre": "Reporter de front",
+      "icono": "📷",
+      "umbral": 0.5,
+      "descripcion": "Expliques el que passa a les trinxeres. Aconsegueix el 50% de les paraules."
+    },
+    {
+      "nombre": "Cronista de guerra",
+      "icono": "🖋️",
+      "umbral": 0.75,
+      "descripcion": "Les teves cròniques surten a portada. Aconsegueix el 75% de les paraules."
+    },
+    {
+      "nombre": "Historiador de la Gran Guerra",
+      "icono": "📚",
+      "umbral": 0.95,
+      "descripcion": "Domines tot el tema. Aconsegueix el 95% de les paraules."
+    }
+  ],
+  "logrosEspeciales": {
+    "primerNivel": {
+      "nombre": "Primera crònica",
+      "icono": "📨",
+      "descripcion": "Supera el teu primer nivell"
+    },
+    "perfecto": {
+      "nombre": "Exclusiva mundial",
+      "icono": "⭐",
+      "descripcion": "Aconsegueix 3 estrelles en un nivell"
+    },
+    "todos": {
+      "nombre": "Fi de la guerra",
+      "icono": "🕊️",
+      "descripcion": "Supera tots els nivells"
+    },
+    "maestro": {
+      "nombre": "Premi de periodisme",
+      "icono": "🏆",
+      "descripcion": "3 estrelles a tots els nivells"
+    }
+  },
+  "niveles": [
+    {
+      "id": "motius",
+      "titulo": "Per què conquerir imperis?",
+      "epoca": "1870 — 1914",
+      "resumen": "Interessos econòmics, explosió blanca, prestigi i idees racistes",
+      "imagen": {
+        "archivo": "imagenes/motius.jpg",
+        "titulo": "Emigrants que deixen Irlanda",
+        "autor": "Henry Doyle",
+        "anio": "1868",
+        "licencia": "Public domain",
+        "fuente": "https://commons.wikimedia.org/wiki/File:Emigrants_Leave_Ireland_by_Henry_Doyle_1868.jpg"
+      },
+      "preguntas": [
+        {
+          "texto": "Entre quins anys van ocupar els europeus grans territoris d'Àfrica i Àsia?",
+          "opciones": [
+            "1789-1815",
+            "1870-1914",
+            "1914-1918",
+            "1815-1848"
+          ],
+          "correcta": 1,
+          "dificultad": "facil",
+          "explicacion": "Entre el 1870 i el 1914 les potències europees van ocupar extensos territoris a l'Àfrica i l'Àsia.",
+          "fuente": "1. Què va impulsar les potències europees a conquerir imperis? > La conquesta d'imperis colonials"
+        },
+        {
+          "texto": "Quina va ser la motivació fonamental de l'imperialisme?",
+          "opciones": [
+            "Religiosa",
+            "Artística",
+            "Econòmica",
+            "Científica"
+          ],
+          "correcta": 2,
+          "dificultad": "facil",
+          "explicacion": "L'imperialisme va tenir fonamentalment motivacions econòmiques: mercats, matèries primeres i inversió de capitals.",
+          "fuente": "1. Què va impulsar les potències europees a conquerir imperis? > Els interessos econòmics"
+        },
+        {
+          "texto": "Què va ser l'«explosió blanca»?",
+          "opciones": [
+            "L'emigració de milions d'europeus fora d'Europa",
+            "Una nova arma química de la Gran Guerra",
+            "La conquesta de l'Àfrica pels britànics",
+            "Una revolta de colons contra la metròpoli"
+          ],
+          "correcta": 0,
+          "dificultad": "facil",
+          "explicacion": "L'explosió blanca va portar milions d'europeus a establir-se en països extraeuropeus.",
+          "fuente": "1. Què va impulsar les potències europees a conquerir imperis? > L'augment de la població europea"
+        },
+        {
+          "texto": "Quants habitants tenia Europa l'any 1900?",
+          "opciones": [
+            "150 milions",
+            "450 milions",
+            "45 milions",
+            "1.000 milions"
+          ],
+          "correcta": 1,
+          "dificultad": "facil",
+          "explicacion": "El creixement del segle XIX va portar la població europea a 450 milions d'habitants el 1900.",
+          "fuente": "1. Què va impulsar les potències europees a conquerir imperis? > L'augment de la població europea"
+        },
+        {
+          "texto": "Per què els europeus volien invertir capitals fora d'Europa?",
+          "opciones": [
+            "Per pagar els deutes de guerra",
+            "Perquè a Europa estava prohibit invertir",
+            "Per comprar-hi productes manufacturats",
+            "Perquè la mà d'obra barata donava més beneficis"
+          ],
+          "correcta": 3,
+          "dificultad": "media",
+          "explicacion": "Invertien els excedents de capital fora d'Europa perquè la mà d'obra més barata permetia obtenir més beneficis.",
+          "fuente": "1. Què va impulsar les potències europees a conquerir imperis? > Els interessos econòmics"
+        },
+        {
+          "texto": "Quina idea va servir per justificar la «missió civilitzadora»?",
+          "opciones": [
+            "La igualtat entre tots els pobles",
+            "La superioritat de la raça blanca",
+            "El dret dels pobles a decidir",
+            "La lluita contra el capitalisme"
+          ],
+          "correcta": 1,
+          "dificultad": "media",
+          "explicacion": "La convicció de la superioritat de la raça blanca va legitimar la suposada missió civilitzadora dels europeus.",
+          "fuente": "1. Què va impulsar les potències europees a conquerir imperis? > Els interessos polítics i les concepcions racistes"
+        },
+        {
+          "texto": "Fins al 1875, d'on venien sobretot els emigrants europeus?",
+          "opciones": [
+            "D'Itàlia i Espanya",
+            "De Rússia i Àustria-Hongria",
+            "De Gran Bretanya, Irlanda i Alemanya",
+            "De França i Portugal"
+          ],
+          "correcta": 2,
+          "dificultad": "media",
+          "explicacion": "Fins al 1875 van ser principalment britànics, irlandesos i alemanys; després, austrohongaresos, russos i mediterranis.",
+          "fuente": "1. Què va impulsar les potències europees a conquerir imperis? > L'augment de la població europea"
+        },
+        {
+          "texto": "Quin objectiu polític tenien els governs en construir imperis?",
+          "opciones": [
+            "Augmentar el seu prestigi i poder internacional",
+            "Reduir la mida dels seus exèrcits",
+            "Repartir les terres entre els pagesos",
+            "Evitar qualsevol conflicte entre potències"
+          ],
+          "correcta": 0,
+          "dificultad": "media",
+          "explicacion": "Volien ampliar les zones d'influència i augmentar el seu prestigi i poder internacional.",
+          "fuente": "1. Què va impulsar les potències europees a conquerir imperis? > Els interessos polítics i les concepcions racistes"
+        },
+        {
+          "texto": "Què defensava la Segona Internacional Obrera (Stuttgart, 1907)?",
+          "opciones": [
+            "Calia ampliar les colònies per crear feina",
+            "La missió civilitzadora era un pretext per explotar",
+            "Els obrers havien d'emigrar a les colònies",
+            "La colonització reduïa el perill de guerra"
+          ],
+          "correcta": 1,
+          "dificultad": "dificil",
+          "explicacion": "La Segona Internacional va denunciar que la missió civilitzadora era un pretext per amagar l'explotació i la conquesta.",
+          "fuente": "1. Què va impulsar les potències europees a conquerir imperis? > Civilitzar o explotar?"
+        },
+        {
+          "texto": "Jules Ferry (1890) justificava el colonialisme sobretot per...",
+          "opciones": [
+            "la missió d'educar els pobles",
+            "la defensa de la religió",
+            "l'excés de població de França",
+            "l'interès econòmic de trobar consumidors"
+          ],
+          "correcta": 3,
+          "dificultad": "dificil",
+          "explicacion": "Per a Ferry, «la política colonial és filla de la industrialització»: calia trobar consumidors a altres parts del món.",
+          "fuente": "1. Què va impulsar les potències europees a conquerir imperis? > Civilitzar o explotar?"
+        }
+      ]
+    },
+    {
+      "id": "repartiment",
+      "titulo": "El repartiment del món",
+      "epoca": "1885 — 1914",
+      "resumen": "Conquesta, rivalitats, tipus de colònies i grans imperis",
+      "imagen": {
+        "archivo": "imagenes/repartiment.jpg",
+        "titulo": "El colós de Rhodes, del Cap al Caire",
+        "autor": "Edward Linley Sambourne (Punch)",
+        "anio": "1892",
+        "licencia": "Public domain",
+        "fuente": "https://commons.wikimedia.org/wiki/File:Rhodes_Colossus_Punch_1892_(crop).jpg"
+      },
+      "preguntas": [
+        {
+          "texto": "Quina conferència va fixar el 1885 les normes per repartir-se l'Àfrica?",
+          "opciones": [
+            "La de París",
+            "La de Berlín",
+            "La de Viena",
+            "La de Ginebra"
+          ],
+          "correcta": 1,
+          "dificultad": "facil",
+          "explicacion": "La Conferència de Berlín (1885) va decidir les normes per repartir-se el territori africà.",
+          "fuente": "2. Com es van repartir el món els grans imperis? > Rivalitats i enfrontaments"
+        },
+        {
+          "texto": "Quin era l'imperi colonial més gran el 1914?",
+          "opciones": [
+            "El francès",
+            "L'alemany",
+            "El britànic",
+            "L'espanyol"
+          ],
+          "correcta": 2,
+          "dificultad": "facil",
+          "explicacion": "El Regne Unit tenia l'imperi colonial més gran: 31,4 milions de km² i 370 milions d'habitants.",
+          "fuente": "2. Com es van repartir el món els grans imperis? > Els grans imperis colonials"
+        },
+        {
+          "texto": "Quina era la colònia més important de l'imperi britànic?",
+          "opciones": [
+            "L'Índia",
+            "Egipte",
+            "El Canadà",
+            "Austràlia"
+          ],
+          "correcta": 0,
+          "dificultad": "facil",
+          "explicacion": "L'Índia era la colònia britànica més important: mercat i proveïdora de matèries primeres.",
+          "fuente": "2. Com es van repartir el món els grans imperis? > Els grans imperis colonials"
+        },
+        {
+          "texto": "Per què la conquesta militar va ser relativament fàcil i ràpida?",
+          "opciones": [
+            "Pels acords amb grans estats africans",
+            "Per la superioritat tecnològica i les rivalitats entre tribus",
+            "Perquè els indígenes la van demanar",
+            "Per l'ajuda dels Estats Units"
+          ],
+          "correcta": 1,
+          "dificultad": "media",
+          "explicacion": "S'explica per la superioritat tecnològica europea i l'aprofitament de les rivalitats entre tribus i ètnies.",
+          "fuente": "2. Com es van repartir el món els grans imperis? > La conquesta va ser fàcil i ràpida"
+        },
+        {
+          "texto": "Què era un protectorat?",
+          "opciones": [
+            "Un territori on s'instal·laven colons europeus",
+            "Un territori destinat a plantacions i mines",
+            "Un estat independent aliat de la metròpoli",
+            "Un govern indígena, amb defensa i política exterior de la metròpoli"
+          ],
+          "correcta": 3,
+          "dificultad": "media",
+          "explicacion": "Al protectorat es mantenia un govern indígena, però la metròpoli es reservava la defensa i la política exterior.",
+          "fuente": "2. Com es van repartir el món els grans imperis? > Tipus d'administració colonial"
+        },
+        {
+          "texto": "L'Algèria francesa era un exemple de...",
+          "opciones": [
+            "colònia de poblament",
+            "protectorat",
+            "colònia d'explotació",
+            "mandat"
+          ],
+          "correcta": 0,
+          "dificultad": "media",
+          "explicacion": "L'Algèria francesa va acollir colons europeus de manera permanent: era una colònia de poblament.",
+          "fuente": "2. Com es van repartir el món els grans imperis? > Tipus d'administració colonial"
+        },
+        {
+          "texto": "On van estar a punt d'entrar en guerra França i Anglaterra el 1898?",
+          "opciones": [
+            "A Sarajevo",
+            "A Manxúria",
+            "A Fashoda",
+            "A la Ciutat del Cap"
+          ],
+          "correcta": 2,
+          "dificultad": "media",
+          "explicacion": "França i Anglaterra van xocar el 1898 a Fashoda, a l'est del llac Txad.",
+          "fuente": "2. Com es van repartir el món els grans imperis? > Rivalitats i enfrontaments"
+        },
+        {
+          "texto": "Qui es van enfrontar a les guerres angloboers?",
+          "opciones": [
+            "Britànics i xinesos",
+            "Britànics i colons holandesos de Sud-àfrica",
+            "Francesos i britànics al Txad",
+            "Alemanys i portuguesos"
+          ],
+          "correcta": 1,
+          "dificultad": "dificil",
+          "explicacion": "Les guerres angloboers (1880-1881 i 1899-1902) van enfrontar britànics i colons holandesos (bòers).",
+          "fuente": "2. Com es van repartir el món els grans imperis? > Rivalitats i enfrontaments"
+        },
+        {
+          "texto": "Quin percentatge de la Terra ocupaven les potències imperialistes el 1914?",
+          "opciones": [
+            "35 %",
+            "67 %",
+            "84,4 %",
+            "50 %"
+          ],
+          "correcta": 2,
+          "dificultad": "dificil",
+          "explicacion": "El 1800 ocupaven el 35 %, el 1878 el 67 % i el 1914 el 84,4 % de la superfície terrestre.",
+          "fuente": "2. Com es van repartir el món els grans imperis? > La conquesta va ser fàcil i ràpida"
+        },
+        {
+          "texto": "Quin imperi extraeuropeu va ocupar Corea i Formosa (Taiwan)?",
+          "opciones": [
+            "Els Estats Units",
+            "La Xina",
+            "Rússia",
+            "El Japó"
+          ],
+          "correcta": 3,
+          "dificultad": "dificil",
+          "explicacion": "El Japó va frenar l'avanç rus a Manxúria i va ocupar les illes Kurils, Corea i Formosa.",
+          "fuente": "2. Com es van repartir el món els grans imperis? > Els grans imperis colonials"
+        }
+      ]
+    },
+    {
+      "id": "impacte",
+      "titulo": "L'impacte de la colonització",
+      "epoca": "Segles XIX — XX",
+      "resumen": "Millores, explotació, segregació racial i aculturació",
+      "imagen": {
+        "archivo": "imagenes/impacte.jpg",
+        "titulo": "Plantació de te amb collidores (Ceilan)",
+        "autor": "Postal anònima",
+        "anio": "c. 1907",
+        "licencia": "Public domain",
+        "fuente": "https://commons.wikimedia.org/wiki/File:Tea_estate_with_pluckers_(NYPL_Hades-2359839-4044604).jpg"
+      },
+      "preguntas": [
+        {
+          "texto": "Per què va baixar la mortalitat a les colònies?",
+          "opciones": [
+            "Per les mesures higièniques i les vacunes",
+            "Per la fi de totes les guerres",
+            "Per l'emigració cap a Europa",
+            "Per l'abandonament de les plantacions"
+          ],
+          "correcta": 0,
+          "dificultad": "facil",
+          "explicacion": "Les mesures higièniques, els metges, els hospitals i les vacunes van reduir la mortalitat.",
+          "fuente": "3. Quin impacte va tenir l'expansió imperialista? > La introducció de millores"
+        },
+        {
+          "texto": "Què és l'aculturació?",
+          "opciones": [
+            "L'aprenentatge voluntari d'idiomes",
+            "La creació d'escoles indígenes pròpies",
+            "La imposició de les formes de vida dels colonitzadors",
+            "La barreja de religions a Europa"
+          ],
+          "correcta": 2,
+          "dificultad": "facil",
+          "explicacion": "L'aculturació és la imposició de la cultura dels colonitzadors, que feia prescindir de la pròpia.",
+          "fuente": "3. Quin impacte va tenir l'expansió imperialista? > L'aculturació"
+        },
+        {
+          "texto": "Per què es van arruïnar molts artesans indígenes?",
+          "opciones": [
+            "Per la falta de matèries primeres",
+            "Pels productes industrials de la metròpoli, més barats",
+            "Per les campanyes de vacunació",
+            "Per l'arribada dels ferrocarrils"
+          ],
+          "correcta": 1,
+          "dificultad": "facil",
+          "explicacion": "Arribaven en grans quantitats productes industrials de la metròpoli, més barats que els artesans.",
+          "fuente": "3. Quin impacte va tenir l'expansió imperialista? > A costa de l'explotació dels recursos"
+        },
+        {
+          "texto": "En l'economia colonial, què exportava la metròpoli a la colònia?",
+          "opciones": [
+            "Productes agrícoles i matèries primeres",
+            "Capitals, tecnologia i productes manufacturats",
+            "Mà d'obra esclava",
+            "Recursos naturals"
+          ],
+          "correcta": 1,
+          "dificultad": "media",
+          "explicacion": "La metròpoli exportava capitals, tecnologia i manufactures, i importava productes agrícoles i matèries primeres.",
+          "fuente": "3. Quin impacte va tenir l'expansió imperialista? > A costa de l'explotació dels recursos"
+        },
+        {
+          "texto": "Per a qui eren les grans plantacions de cacau, cafè o cautxú?",
+          "opciones": [
+            "Per alimentar la població indígena",
+            "Per al comerç amb la Xina",
+            "Per pagar les escoles",
+            "Per als mercats de la metròpoli"
+          ],
+          "correcta": 3,
+          "dificultad": "media",
+          "explicacion": "Es van crear grans plantacions els productes de les quals es venien als mercats de la metròpoli.",
+          "fuente": "3. Quin impacte va tenir l'expansió imperialista? > A costa de l'explotació dels recursos"
+        },
+        {
+          "texto": "On va ser més gran l'aculturació?",
+          "opciones": [
+            "A la Xina",
+            "A l'Índia",
+            "A l'Àfrica",
+            "Al Japó"
+          ],
+          "correcta": 2,
+          "dificultad": "media",
+          "explicacion": "Va ser molt gran a l'Àfrica, de cultures de tradició oral; la Xina i l'Índia van resistir millor.",
+          "fuente": "3. Quin impacte va tenir l'expansió imperialista? > L'aculturació"
+        },
+        {
+          "texto": "Quin era el principal objectiu de les escoles i missions?",
+          "opciones": [
+            "Formar enginyers indígenes",
+            "Inculcar la llengua, la religió i els valors occidentals",
+            "Recuperar les tradicions locals",
+            "Preparar la independència"
+          ],
+          "correcta": 1,
+          "dificultad": "media",
+          "explicacion": "Van ajudar a l'alfabetització, però l'objectiu principal era inculcar la llengua, la religió i els valors occidentals.",
+          "fuente": "3. Quin impacte va tenir l'expansió imperialista? > La introducció de millores"
+        },
+        {
+          "texto": "Per què les fronteres colonials han provocat conflictes fins avui?",
+          "opciones": [
+            "Perquè seguien els grans rius",
+            "Perquè les van decidir els indígenes",
+            "Perquè només eren temporals",
+            "Perquè van unir ètnies enfrontades i dividir nacions"
+          ],
+          "correcta": 3,
+          "dificultad": "dificil",
+          "explicacion": "Eren fronteres artificials que no tenien en compte les diferències tribals, lingüístiques o religioses.",
+          "fuente": "3. Quin impacte va tenir l'expansió imperialista? > L'aculturació"
+        },
+        {
+          "texto": "Com era la societat de les colònies?",
+          "opciones": [
+            "Hi havia una profunda segregació social i racial",
+            "Colons i indígenes vivien en igualtat",
+            "Els indígenes formaven l'elit dirigent",
+            "Els colons vivien com els pagesos indígenes"
+          ],
+          "correcta": 0,
+          "dificultad": "dificil",
+          "explicacion": "Els colons vivien en residències luxoses, en contrast amb la pobresa de molts indígenes: segregació social i racial.",
+          "fuente": "3. Quin impacte va tenir l'expansió imperialista? > La desarticulació i discriminació racial"
+        },
+        {
+          "texto": "A qui afavoria l'economia de mercat creada a les colònies?",
+          "opciones": [
+            "Als artesans locals",
+            "A la metròpoli",
+            "A l'agricultura tradicional",
+            "Als pagesos indígenes"
+          ],
+          "correcta": 1,
+          "dificultad": "dificil",
+          "explicacion": "Els colonitzadors van crear una economia de mercat amb condicions comercials favorables a la metròpoli.",
+          "fuente": "3. Quin impacte va tenir l'expansió imperialista? > A costa de l'explotació dels recursos"
+        }
+      ]
+    },
+    {
+      "id": "causes-guerra",
+      "titulo": "El camí cap a la guerra",
+      "epoca": "1882 — 1914",
+      "resumen": "Rivalitats, Balcans, aliances i l'atemptat de Sarajevo",
+      "imagen": {
+        "archivo": "imagenes/causes-guerra.jpg",
+        "titulo": "L'atemptat de Sarajevo (La Domenica del Corriere)",
+        "autor": "Achille Beltrame",
+        "anio": "1914",
+        "licencia": "Public domain",
+        "fuente": "https://commons.wikimedia.org/wiki/File:DC-1914-27-d-Sarajevo-cropped.jpg"
+      },
+      "preguntas": [
+        {
+          "texto": "Quin va ser el detonant de la Primera Guerra Mundial?",
+          "opciones": [
+            "La invasió de Bèlgica",
+            "L'assassinat de l'arxiduc Francesc Ferran",
+            "L'enfonsament del Lusitania",
+            "La revolució russa"
+          ],
+          "correcta": 1,
+          "dificultad": "facil",
+          "explicacion": "El detonant va ser l'assassinat a Sarajevo de l'hereu austríac, l'arxiduc Francesc Ferran, el juny del 1914.",
+          "fuente": "4. Per què va començar una guerra mundial el 1914? > L'esclat de la guerra"
+        },
+        {
+          "texto": "Quins països formaven la Triple Aliança (1882)?",
+          "opciones": [
+            "França, Rússia i el Regne Unit",
+            "Alemanya, Turquia i Bulgària",
+            "Alemanya, Àustria-Hongria i Itàlia",
+            "Itàlia, França i Espanya"
+          ],
+          "correcta": 2,
+          "dificultad": "facil",
+          "explicacion": "La Triple Aliança la van firmar Alemanya, Àustria-Hongria i Itàlia el 1882.",
+          "fuente": "4. Per què va començar una guerra mundial el 1914? > La formació d'aliances rivals"
+        },
+        {
+          "texto": "Com s'anomena el clima de tensió i cursa d'armaments d'abans del 1914?",
+          "opciones": [
+            "Pau armada",
+            "Explosió blanca",
+            "Guerra de moviments",
+            "Dualitat de poders"
+          ],
+          "correcta": 0,
+          "dificultad": "facil",
+          "explicacion": "L'escalada de tensions i la cursa d'armaments van crear un clima de «pau armada».",
+          "fuente": "4. Per què va començar una guerra mundial el 1914?"
+        },
+        {
+          "texto": "Per què França i Alemanya eren rivals?",
+          "opciones": [
+            "Per l'Índia",
+            "Pels estrets del Bòsfor",
+            "Per Bòsnia",
+            "França reivindicava Alsàcia i Lorena"
+          ],
+          "correcta": 3,
+          "dificultad": "media",
+          "explicacion": "França reivindicava Alsàcia i Lorena, que havia perdut amb Alemanya en la guerra francoprussiana (1871).",
+          "fuente": "4. Per què va començar una guerra mundial el 1914? > La rivalitat entre potències europees"
+        },
+        {
+          "texto": "Què volia aconseguir Rússia als Balcans?",
+          "opciones": [
+            "Els estrets del Bòsfor i els Dardanels",
+            "Les regions d'Alsàcia i Lorena",
+            "El control del Marroc",
+            "El protectorat d'Egipte"
+          ],
+          "correcta": 0,
+          "dificultad": "media",
+          "explicacion": "L'imperi rus volia ocupar els estrets del Bòsfor i els Dardanels, que obrien els seus dominis al Mediterrani.",
+          "fuente": "4. Per què va començar una guerra mundial el 1914? > Les aspiracions nacionalistes"
+        },
+        {
+          "texto": "Quin fet va originar les guerres balcàniques (1912 i 1913)?",
+          "opciones": [
+            "L'atemptat de Sarajevo",
+            "La Conferència de Berlín",
+            "L'annexió de Bòsnia-Hercegovina a Àustria-Hongria",
+            "La guerra francoprussiana"
+          ],
+          "correcta": 2,
+          "dificultad": "media",
+          "explicacion": "L'annexió de Bòsnia-Hercegovina a l'imperi austrohongarès (1908) va originar les dues guerres balcàniques.",
+          "fuente": "4. Per què va començar una guerra mundial el 1914? > Les aspiracions nacionalistes"
+        },
+        {
+          "texto": "Per què el Regne Unit va declarar la guerra a Alemanya?",
+          "opciones": [
+            "Per l'atemptat de Sarajevo",
+            "Per la invasió alemanya de Bèlgica, país neutral",
+            "Pel conflicte de Fashoda",
+            "Per defensar Àustria-Hongria"
+          ],
+          "correcta": 1,
+          "dificultad": "media",
+          "explicacion": "La invasió de Bèlgica, país neutral, per part de l'exèrcit alemany va fer que el Regne Unit declarés la guerra.",
+          "fuente": "4. Per què va començar una guerra mundial el 1914? > L'esclat de la guerra"
+        },
+        {
+          "texto": "Quin país de la Triple Aliança es va mantenir neutral el 1914?",
+          "opciones": [
+            "Alemanya",
+            "Àustria-Hongria",
+            "Itàlia",
+            "Bulgària"
+          ],
+          "correcta": 2,
+          "dificultad": "dificil",
+          "explicacion": "Només Itàlia es va mantenir neutral a l'inici de la guerra.",
+          "fuente": "4. Per què va començar una guerra mundial el 1914? > L'esclat de la guerra"
+        },
+        {
+          "texto": "Quina d'aquestes declaracions de guerra va ser la primera?",
+          "opciones": [
+            "Alemanya a França",
+            "Àustria a Sèrbia",
+            "Regne Unit a Alemanya",
+            "Alemanya a Rússia"
+          ],
+          "correcta": 1,
+          "dificultad": "dificil",
+          "explicacion": "Àustria va declarar la guerra a Sèrbia el 28 de juliol; després, Alemanya a Rússia (1/8), a França (3/8) i el Regne Unit a Alemanya (4/8).",
+          "fuente": "4. Per què va començar una guerra mundial el 1914? > L'esclat de la guerra"
+        },
+        {
+          "texto": "Per què Àustria-Hongria va buscar el suport d'Alemanya?",
+          "opciones": [
+            "Volia colònies a l'Àfrica",
+            "Volia recuperar Alsàcia i Lorena",
+            "Volia controlar l'Índia",
+            "Temia un alçament eslau recolzat per Rússia"
+          ],
+          "correcta": 3,
+          "dificultad": "dificil",
+          "explicacion": "Temia un alçament dels pobles eslaus (Sèrbia, amb el suport de Rússia) i va buscar Alemanya com a aliada.",
+          "fuente": "4. Per què va començar una guerra mundial el 1914? > Les aspiracions nacionalistes"
+        }
+      ]
+    },
+    {
+      "id": "gran-guerra",
+      "titulo": "La Gran Guerra",
+      "epoca": "1914 — 1918",
+      "resumen": "Guerra total, noves armes, trinxeres i final del conflicte",
+      "imagen": {
+        "archivo": "imagenes/gran-guerra.jpg",
+        "titulo": "Trinxera britànica al Somme",
+        "autor": "John Warwick Brooke",
+        "anio": "1916",
+        "licencia": "Public domain",
+        "fuente": "https://commons.wikimedia.org/wiki/File:Cheshire_Regiment_trench_Somme_1916.jpg"
+      },
+      "preguntas": [
+        {
+          "texto": "Quin dia va firmar Alemanya l'armistici?",
+          "opciones": [
+            "28 de juny del 1914",
+            "11 de novembre del 1918",
+            "25 d'octubre del 1917",
+            "28 de juliol del 1914"
+          ],
+          "correcta": 1,
+          "dificultad": "facil",
+          "explicacion": "L'11 de novembre del 1918 Alemanya va firmar l'armistici.",
+          "fuente": "5. Per què es va anomenar la Gran Guerra? > La crisi del 1917 i el final"
+        },
+        {
+          "texto": "Quina batalla va aturar els alemanys a França el setembre del 1914?",
+          "opciones": [
+            "Verdun",
+            "Somme",
+            "Marne",
+            "Tannenberg"
+          ],
+          "correcta": 2,
+          "dificultad": "facil",
+          "explicacion": "França va aturar l'avanç alemany a la batalla del Marne (setembre del 1914).",
+          "fuente": "5. Per què es va anomenar la Gran Guerra? > La guerra de moviments"
+        },
+        {
+          "texto": "Quin fet va provocar l'entrada dels Estats Units a la guerra?",
+          "opciones": [
+            "L'enfonsament del vaixell Lusitania",
+            "L'atemptat de Sarajevo",
+            "La batalla de Verdun",
+            "El Tractat de Brest-Litovsk"
+          ],
+          "correcta": 0,
+          "dificultad": "facil",
+          "explicacion": "L'enfonsament del vaixell britànic Lusitania per un submarí alemany va provocar l'entrada dels EUA.",
+          "fuente": "5. Per què es va anomenar la Gran Guerra? > Innovacions per a la guerra"
+        },
+        {
+          "texto": "Per què es diu que va ser una «guerra total»?",
+          "opciones": [
+            "Només hi van lluitar exèrcits professionals",
+            "Va durar més de deu anys",
+            "Va mobilitzar tots els recursos i tota la població",
+            "No va afectar la població civil"
+          ],
+          "correcta": 2,
+          "dificultad": "media",
+          "explicacion": "Va mobilitzar una gran quantitat de recursos econòmics i humans i va implicar tota la població.",
+          "fuente": "5. Per què es va anomenar la Gran Guerra? > Un nou tipus de conflicte"
+        },
+        {
+          "texto": "Què va passar després de la batalla del Marne?",
+          "opciones": [
+            "Alemanya va conquerir París",
+            "Els fronts es van immobilitzar: guerra de trinxeres",
+            "Rússia va abandonar la guerra",
+            "Es va firmar l'armistici"
+          ],
+          "correcta": 1,
+          "dificultad": "media",
+          "explicacion": "Després del Marne els fronts es van immobilitzar i els exèrcits es van protegir amb trinxeres.",
+          "fuente": "5. Per què es va anomenar la Gran Guerra? > La guerra de trinxeres"
+        },
+        {
+          "texto": "Quin paper van tenir les dones durant la guerra?",
+          "opciones": [
+            "Van substituir els homes a fàbriques, hospitals i tramvies",
+            "Van formar exèrcits propis",
+            "Van deixar de treballar fora de casa",
+            "Van dirigir les trinxeres"
+          ],
+          "correcta": 0,
+          "dificultad": "media",
+          "explicacion": "Les dones van ocupar els llocs dels homes; al final eren el 35 % de la mà d'obra industrial d'Alemanya i la Gran Bretanya.",
+          "fuente": "5. Per què es va anomenar la Gran Guerra? > Un nou tipus de conflicte"
+        },
+        {
+          "texto": "Per què el 1917 va ser un any decisiu?",
+          "opciones": [
+            "Alemanya va envair Bèlgica",
+            "Es va firmar el Tractat de Versalles",
+            "Va començar la guerra de moviments",
+            "Rússia va abandonar i els EUA es van unir a la guerra"
+          ],
+          "correcta": 3,
+          "dificultad": "media",
+          "explicacion": "El 1917 Rússia va sortir del conflicte i els Estats Units hi van entrar, cosa que va decantar la guerra a favor dels aliats.",
+          "fuente": "5. Per què es va anomenar la Gran Guerra? > La crisi del 1917 i el final"
+        },
+        {
+          "texto": "On van derrotar els alemanys els russos el 1914?",
+          "opciones": [
+            "A Verdun",
+            "A Tannenberg",
+            "Al Marne",
+            "Al Somme"
+          ],
+          "correcta": 1,
+          "dificultad": "dificil",
+          "explicacion": "Al front oriental, els alemanys van derrotar els russos a la batalla de Tannenberg.",
+          "fuente": "5. Per què es va anomenar la Gran Guerra? > La guerra de moviments"
+        },
+        {
+          "texto": "A quina batalla del 1916 els francesos van resistir durant mesos l'ofensiva alemanya?",
+          "opciones": [
+            "Somme",
+            "Marne",
+            "Verdun",
+            "Tannenberg"
+          ],
+          "correcta": 2,
+          "dificultad": "dificil",
+          "explicacion": "El 1916 els alemanys van atacar Verdun, on els francesos van resistir durant mesos.",
+          "fuente": "5. Per què es va anomenar la Gran Guerra? > La guerra de trinxeres"
+        },
+        {
+          "texto": "Quin era el pla alemany a l'inici de la guerra?",
+          "opciones": [
+            "Envair Rússia per Sibèria",
+            "Atacar França per Bèlgica i fer-la capitular en sis setmanes",
+            "Bloquejar el Regne Unit només amb avions",
+            "Defensar-se des de les trinxeres"
+          ],
+          "correcta": 1,
+          "dificultad": "dificil",
+          "explicacion": "El pla alemany era atacar França entrant per Bèlgica i fer-la capitular en sis setmanes.",
+          "fuente": "5. Per què es va anomenar la Gran Guerra? > La guerra de moviments"
+        }
+      ]
+    },
+    {
+      "id": "febrer-1917",
+      "titulo": "La revolució de febrer",
+      "epoca": "1905 — 1917",
+      "resumen": "Un imperi autocràtic, una societat desigual i la caiguda del tsar",
+      "imagen": {
+        "archivo": "imagenes/febrer-1917.jpg",
+        "titulo": "Manifestació de soldats a Petrograd",
+        "autor": "Autor desconegut",
+        "anio": "1917",
+        "licencia": "Public domain",
+        "fuente": "https://commons.wikimedia.org/wiki/File:Soldiers_demonstration.February_1917.jpg"
+      },
+      "preguntas": [
+        {
+          "texto": "Qui governava l'imperi rus a principis del segle XX?",
+          "opciones": [
+            "Lenin",
+            "El tsar Nicolau II",
+            "Trotski",
+            "Stalin"
+          ],
+          "correcta": 1,
+          "dificultad": "facil",
+          "explicacion": "L'imperi rus estava regit per Nicolau II, un tsar amb poder absolut.",
+          "fuente": "6. Febrer del 1917 > Un imperi endarrerit i autocràtic"
+        },
+        {
+          "texto": "Com es deia el Parlament rus?",
+          "opciones": [
+            "Soviet",
+            "Kadet",
+            "Duma",
+            "Assemblea Nacional"
+          ],
+          "correcta": 2,
+          "dificultad": "facil",
+          "explicacion": "Després del 1905, Nicolau II va prometre eleccions al Parlament, la Duma.",
+          "fuente": "6. Febrer del 1917 > Un imperi endarrerit i autocràtic"
+        },
+        {
+          "texto": "A quina ciutat va esclatar la revolució de febrer del 1917?",
+          "opciones": [
+            "Petrograd",
+            "Moscou",
+            "Kíev",
+            "Brest-Litovsk"
+          ],
+          "correcta": 0,
+          "dificultad": "facil",
+          "explicacion": "El 23 de febrer del 1917 es va fer una gran manifestació a Petrograd, nom eslau de Sant Petersburg.",
+          "fuente": "6. Febrer del 1917 > La revolució de febrer"
+        },
+        {
+          "texto": "Com era l'economia russa a principis del segle XX?",
+          "opciones": [
+            "La més industrialitzada d'Europa",
+            "Basada en el comerç colonial",
+            "Dominada per una burgesia poderosa",
+            "Agrària, endarrerida i de baixa producció"
+          ],
+          "correcta": 3,
+          "dificultad": "media",
+          "explicacion": "Rússia era una economia agrària, tècnicament molt endarrerida i amb una baixa producció.",
+          "fuente": "6. Febrer del 1917 > Economia dèbil i societat desigual"
+        },
+        {
+          "texto": "Què va passar després de la revolució del 1905?",
+          "opciones": [
+            "El tsar va prometre la Duma, però va tornar a governar autocràticament",
+            "El tsar va abdicar",
+            "Es va crear l'URSS",
+            "Els bolxevics van prendre el poder"
+          ],
+          "correcta": 0,
+          "dificultad": "media",
+          "explicacion": "Nicolau II va prometre eleccions i reforma agrària, però al cap de pocs anys va clausurar la Duma.",
+          "fuente": "6. Febrer del 1917 > Un imperi endarrerit i autocràtic"
+        },
+        {
+          "texto": "Quin fet va fer esclatar la manifestació del 23 de febrer del 1917?",
+          "opciones": [
+            "L'assassinat del tsar",
+            "El Tractat de Brest-Litovsk",
+            "El racionament del pa",
+            "La presa del Palau d'Hivern"
+          ],
+          "correcta": 2,
+          "dificultad": "media",
+          "explicacion": "El racionament del pa va fer explotar el malestar popular.",
+          "fuente": "6. Febrer del 1917 > La revolució de febrer"
+        },
+        {
+          "texto": "Quin partit es va dividir en menxevics i bolxevics?",
+          "opciones": [
+            "El Partit Democràtic Constitucionalista",
+            "El Partit Socialista Revolucionari",
+            "El Partit Obrer Socialdemòcrata Rus",
+            "El Partit dels pagesos acomodats"
+          ],
+          "correcta": 2,
+          "dificultad": "media",
+          "explicacion": "El Partit Obrer Socialdemòcrata Rus es va escindir en menxevics (reformistes) i bolxevics (revolució social).",
+          "fuente": "6. Febrer del 1917 > L'oposició al tsarisme"
+        },
+        {
+          "texto": "Com va afectar la Primera Guerra Mundial a Rússia?",
+          "opciones": [
+            "Creixement industrial i salaris alts",
+            "Escassetat, fam, preus alts i derrotes",
+            "Una victòria ràpida sobre Alemanya",
+            "Millora de la producció agrària"
+          ],
+          "correcta": 1,
+          "dificultad": "dificil",
+          "explicacion": "La guerra va portar carència de productes, pujada de preus, fam, derrotes militars i moltes baixes.",
+          "fuente": "6. Febrer del 1917 > Les conseqüències de la guerra"
+        },
+        {
+          "texto": "Quin va ser el resultat immediat de la revolució de febrer?",
+          "opciones": [
+            "Lenin va formar un govern obrer",
+            "Rússia va sortir de la guerra",
+            "Es va crear l'URSS",
+            "El tsar va abdicar i es va formar un govern provisional"
+          ],
+          "correcta": 3,
+          "dificultad": "dificil",
+          "explicacion": "El tsar va abdicar i es va proclamar una república amb un govern provisional.",
+          "fuente": "6. Febrer del 1917 > La revolució de febrer"
+        },
+        {
+          "texto": "Per què els partits liberals tenien poc arrelament a Rússia?",
+          "opciones": [
+            "Per la manca de tradició parlamentària i la poca burgesia",
+            "Perquè Lenin els havia prohibit",
+            "Perquè només defensaven els pagesos",
+            "Perquè volien tornar al tsarisme"
+          ],
+          "correcta": 0,
+          "dificultad": "dificil",
+          "explicacion": "La manca de tradició parlamentària i l'escassa burgesia feien que els partits liberals-burgesos tinguessin poc arrelament.",
+          "fuente": "6. Febrer del 1917 > L'oposició al tsarisme"
+        }
+      ]
+    },
+    {
+      "id": "octubre-1917",
+      "titulo": "La revolució d'octubre",
+      "epoca": "1917 — 1923",
+      "resumen": "Bolxevics, soviets, guerra civil i naixement de l'URSS",
+      "imagen": {
+        "archivo": "imagenes/octubre-1917.jpg",
+        "titulo": "El bolxevic",
+        "autor": "Borís Kustódiev",
+        "anio": "1920",
+        "licencia": "Public domain",
+        "fuente": "https://commons.wikimedia.org/wiki/File:Kustodiev_The_Bolshevik.jpg"
+      },
+      "preguntas": [
+        {
+          "texto": "Qui era el líder dels bolxevics?",
+          "opciones": [
+            "Nicolau II",
+            "Lenin",
+            "Thomas Wilson",
+            "Francesc Ferran"
+          ],
+          "correcta": 1,
+          "dificultad": "facil",
+          "explicacion": "Vladímir Ílitx Ulianov, àlies Lenin, era el líder dels bolxevics.",
+          "fuente": "7. Octubre del 1917 > El nou govern va continuar la guerra"
+        },
+        {
+          "texto": "Quin edifici van prendre els revolucionaris el 25 d'octubre del 1917?",
+          "opciones": [
+            "El Palau d'Hivern",
+            "El Kremlin",
+            "El Palau de Versalles",
+            "El Parlament de Berlín"
+          ],
+          "correcta": 0,
+          "dificultad": "facil",
+          "explicacion": "Els revoltats van ocupar Petrograd, van prendre el Palau d'Hivern i van destituir el govern provisional.",
+          "fuente": "7. Octubre del 1917 > Els soviets van impulsar una altra revolució"
+        },
+        {
+          "texto": "Quin any es va crear l'URSS?",
+          "opciones": [
+            "1917",
+            "1918",
+            "1922",
+            "1925"
+          ],
+          "correcta": 2,
+          "dificultad": "facil",
+          "explicacion": "Acabada la guerra civil, el 1922 es va crear la Unió de Repúbliques Socialistes Soviètiques.",
+          "fuente": "7. Octubre del 1917 > La creació de l'URSS"
+        },
+        {
+          "texto": "Què defensava el govern provisional i rebutjaven els bolxevics?",
+          "opciones": [
+            "Signar la pau amb Alemanya",
+            "Donar tot el poder als soviets",
+            "Col·lectivitzar les fàbriques",
+            "Continuar la guerra al costat dels aliats"
+          ],
+          "correcta": 3,
+          "dificultad": "media",
+          "explicacion": "El govern provisional va decidir mantenir els compromisos amb els aliats; els bolxevics volien la pau amb Alemanya.",
+          "fuente": "7. Octubre del 1917 > El nou govern va continuar la guerra"
+        },
+        {
+          "texto": "Què va ser la «dualitat de poders»?",
+          "opciones": [
+            "El govern compartit del tsar i la Duma",
+            "La coexistència del govern provisional i els soviets",
+            "L'aliança de Rússia amb França",
+            "La divisió entre menxevics i bolxevics"
+          ],
+          "correcta": 1,
+          "dificultad": "media",
+          "explicacion": "Els soviets exigien la destitució del govern provisional: hi havia dos poders alhora.",
+          "fuente": "7. Octubre del 1917 > El nou govern va continuar la guerra"
+        },
+        {
+          "texto": "Per què Lenin va dissoldre l'Assemblea Constituent?",
+          "opciones": [
+            "L'Assemblea volia tornar al tsar",
+            "Ho exigia Alemanya",
+            "Els bolxevics només hi tenien el 25 % dels escons",
+            "La guerra ja s'havia acabat"
+          ],
+          "correcta": 2,
+          "dificultad": "media",
+          "explicacion": "Els bolxevics només van obtenir el 25 % dels escons; Lenin la va dissoldre i va posar fi al pluralisme polític.",
+          "fuente": "7. Octubre del 1917 > Els soviets van impulsar una altra revolució"
+        },
+        {
+          "texto": "Què va suposar el Tractat de Brest-Litovsk (1918)?",
+          "opciones": [
+            "Rússia sortia de la guerra perdent molts territoris",
+            "Rússia guanyava Polònia",
+            "Alemanya es rendia",
+            "Es creava l'URSS"
+          ],
+          "correcta": 0,
+          "dificultad": "media",
+          "explicacion": "Amb Brest-Litovsk Rússia va sortir de la guerra i va haver d'acceptar importants pèrdues territorials.",
+          "fuente": "7. Octubre del 1917 > Els soviets van impulsar una altra revolució"
+        },
+        {
+          "texto": "Qui dirigia l'Exèrcit Roig durant la guerra civil?",
+          "opciones": [
+            "Stalin",
+            "Lenin",
+            "Trotski",
+            "Nicolau II"
+          ],
+          "correcta": 2,
+          "dificultad": "dificil",
+          "explicacion": "L'Exèrcit Roig dels bolxevics estava dirigit per Trotski.",
+          "fuente": "7. Octubre del 1917 > Una guerra civil"
+        },
+        {
+          "texto": "Qui va ajudar l'Exèrcit Blanc?",
+          "opciones": [
+            "Alemanya i Àustria-Hongria",
+            "Tropes franceses, britàniques, japoneses i nord-americanes",
+            "Els soviets obrers",
+            "La Guàrdia Roja"
+          ],
+          "correcta": 1,
+          "dificultad": "dificil",
+          "explicacion": "L'Exèrcit Blanc va comptar amb tropes franceses, britàniques, japoneses i nord-americanes.",
+          "fuente": "7. Octubre del 1917 > Una guerra civil"
+        },
+        {
+          "texto": "En què es va acabar convertint la «dictadura del proletariat»?",
+          "opciones": [
+            "En una democràcia parlamentària",
+            "En una monarquia constitucional",
+            "En un protectorat britànic",
+            "En la dictadura del Partit Comunista"
+          ],
+          "correcta": 3,
+          "dificultad": "dificil",
+          "explicacion": "Partit i estat es van identificar, i la dictadura del proletariat es va transformar en la dictadura del Partit Comunista.",
+          "fuente": "7. Octubre del 1917 > La creació de l'URSS"
+        }
+      ]
+    },
+    {
+      "id": "pau",
+      "titulo": "Una pau imposada",
+      "epoca": "1919 — 1925",
+      "resumen": "Cost de la guerra, Versalles, nous mapes i la Societat de Nacions",
+      "imagen": {
+        "archivo": "imagenes/pau.jpg",
+        "titulo": "La signatura de la pau a la Sala dels Miralls",
+        "autor": "William Orpen",
+        "anio": "1919",
+        "licencia": "Public domain",
+        "fuente": "https://commons.wikimedia.org/wiki/File:Orpen,_William_(Sir)_(RA)_-_The_Signing_of_Peace_in_the_Hall_of_Mirrors,_Versailles,_28th_June_1919_-_Google_Art_Project.jpg"
+      },
+      "preguntas": [
+        {
+          "texto": "Quin tractat de pau es va firmar amb Alemanya?",
+          "opciones": [
+            "Versalles",
+            "Brest-Litovsk",
+            "Trianon",
+            "Sèvres"
+          ],
+          "correcta": 0,
+          "dificultad": "facil",
+          "explicacion": "El tractat més important va ser el de Versalles, amb Alemanya.",
+          "fuente": "8. Una pau duradora després de la Gran Guerra? > Una pau imposada"
+        },
+        {
+          "texto": "Quantes persones van morir aproximadament a la Primera Guerra Mundial?",
+          "opciones": [
+            "Un milió",
+            "Gairebé deu milions",
+            "Cent milions",
+            "Mig milió"
+          ],
+          "correcta": 1,
+          "dificultad": "facil",
+          "explicacion": "Hi van morir gairebé deu milions de persones, sobretot alemanys, francesos i russos.",
+          "fuente": "8. Una pau duradora després de la Gran Guerra? > Un elevat cost humà i material"
+        },
+        {
+          "texto": "Quina organització es va crear el 1919 per garantir la pau?",
+          "opciones": [
+            "La Triple Entesa",
+            "La Segona Internacional",
+            "La Societat de Nacions",
+            "La Duma"
+          ],
+          "correcta": 2,
+          "dificultad": "facil",
+          "explicacion": "El 1919 es va crear la Societat de Nacions (SDN) per garantir la pau i la cooperació.",
+          "fuente": "8. Una pau duradora després de la Gran Guerra? > Problemes pendents"
+        },
+        {
+          "texto": "Quin país va ser el gran beneficiari de la guerra?",
+          "opciones": [
+            "Alemanya",
+            "Els Estats Units",
+            "Rússia",
+            "Àustria-Hongria"
+          ],
+          "correcta": 1,
+          "dificultad": "media",
+          "explicacion": "Els EUA van ser els grans beneficiaris i es van convertir en els líders de les finances mundials.",
+          "fuente": "8. Una pau duradora després de la Gran Guerra? > Un elevat cost humà i material"
+        },
+        {
+          "texto": "Què proposaven els 14 punts de Wilson?",
+          "opciones": [
+            "Fortes compensacions per a França",
+            "Repartir Alemanya entre els vencedors",
+            "Crear un exèrcit europeu",
+            "Una pau de concòrdia sense revenja"
+          ],
+          "correcta": 3,
+          "dificultad": "media",
+          "explicacion": "Wilson volia una pau fundada en la concòrdia i sense revenja contra Alemanya.",
+          "fuente": "8. Una pau duradora després de la Gran Guerra? > Una pau imposada"
+        },
+        {
+          "texto": "Per què els alemanys van considerar Versalles un «Diktat»?",
+          "opciones": [
+            "Perquè l'havien redactat ells",
+            "Perquè era una imposició humiliant",
+            "Perquè els donava noves colònies",
+            "Perquè era un tractat secret"
+          ],
+          "correcta": 1,
+          "dificultad": "media",
+          "explicacion": "Alemanya era declarada única culpable i havia de pagar reparacions: ho van veure com una imposició humiliant.",
+          "fuente": "8. Una pau duradora després de la Gran Guerra? > Una pau imposada"
+        },
+        {
+          "texto": "Quins estats van sorgir de l'imperi austrohongarès?",
+          "opciones": [
+            "L'Iraq, Síria i el Líban",
+            "Estònia, Letònia i Lituània",
+            "Hongria, Txecoslovàquia, Iugoslàvia i Polònia",
+            "Finlàndia i Romania"
+          ],
+          "correcta": 2,
+          "dificultad": "media",
+          "explicacion": "De la desintegració de l'imperi austrohongarès van sorgir Hongria, Txecoslovàquia, Iugoslàvia i Polònia.",
+          "fuente": "8. Una pau duradora després de la Gran Guerra? > Problemes pendents"
+        },
+        {
+          "texto": "Per què va fracassar la Societat de Nacions?",
+          "opciones": [
+            "No tenia força militar i hi faltaven els EUA, l'URSS i els vençuts",
+            "La van dissoldre els EUA el 1920",
+            "Tenia massa membres",
+            "Només la formaven els països vençuts"
+          ],
+          "correcta": 0,
+          "dificultad": "dificil",
+          "explicacion": "L'SDN no tenia mitjans ni força militar, i els vençuts, l'URSS i finalment els EUA no s'hi van integrar.",
+          "fuente": "8. Una pau duradora després de la Gran Guerra? > Problemes pendents"
+        },
+        {
+          "texto": "Què van ser l'Iraq, Síria, el Líban i Palestina després de la guerra?",
+          "opciones": [
+            "Estats independents",
+            "Colònies alemanyes",
+            "Repúbliques soviètiques",
+            "Mandats britànics o francesos"
+          ],
+          "correcta": 3,
+          "dificultad": "dificil",
+          "explicacion": "Van sorgir de l'imperi otomà com a mandats britànics o francesos.",
+          "fuente": "8. Una pau duradora després de la Gran Guerra? > Problemes pendents"
+        },
+        {
+          "texto": "Amb quin país es va firmar el Tractat de Sèvres?",
+          "opciones": [
+            "Àustria",
+            "Hongria",
+            "Bulgària",
+            "Turquia"
+          ],
+          "correcta": 3,
+          "dificultad": "dificil",
+          "explicacion": "A París també es van firmar Saint-Germain (Àustria), Trianon (Hongria), Neuilly (Bulgària) i Sèvres (Turquia).",
+          "fuente": "8. Una pau duradora després de la Gran Guerra? > Una pau imposada"
+        }
+      ]
+    }
+  ]
+}

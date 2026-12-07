@@ -80,8 +80,8 @@ const DATOS = /*__DATOS__*/null;
   const V0 = 17, VMAX = 31;
   // Escena 3D (metros)
   const CARRIL = 2.2, CALLE = CARRIL * 3, ACERA = 1.8, VISTA = 190, PASO_FAROLA = 20;
-  // Escenari: 'paris-1789' (per defecte), 'placa-base' o 'industrial'. La lògica del joc és la mateixa en tots.
-  const ESCENA = J.escena || 'paris-1789', PCB = ESCENA === 'placa-base', IND = ESCENA === 'industrial';
+  // Escenari: 'paris-1789' (per defecte), 'placa-base', 'industrial' o 'front-1918'. La lògica del joc és la mateixa en tots.
+  const ESCENA = J.escena || 'paris-1789', PCB = ESCENA === 'placa-base', IND = ESCENA === 'industrial', GG = ESCENA === 'front-1918';
   // Llegada: la calle desemboca en una plaza (6 m antes de la meta) y la Bastilla está 22 m después de la meta.
   // El corredor se detiene 12 m antes del centro de la muralla, al final del puente levadizo.
   const BASTILLA_TRAS_META = 22, PLAZA_ANTES_META = 6, PARADA_BASTILLA = 16, DURACION_LLEGADA = 3.4;
@@ -966,6 +966,281 @@ const DATOS = /*__DATOS__*/null;
     corredor.visible = !(s.invul > 0 && Math.floor(s.invul * 12) % 2);
   }
 
+  // =====================================================================
+  // ESCENA «front-1918»: un corresponsal de guerra corre per les passarel·les de la rereguarda
+  // fins a l'oficina de telègrafs per enviar la crònica (Gran Guerra). Sense violència explícita:
+  // obstacles de sacs terrers, filferrades i caixes; a l'arribada se celebra l'armistici.
+  // =====================================================================
+  const F_DISPLAY = (getComputedStyle(document.documentElement).getPropertyValue('--f-display') || 'Georgia, serif').trim();
+  function texPassarela() {
+    // Fang amb bassals i, a cada carril, una passarel·la de llistons de fusta (com les de les trinxeres)
+    return lienzo(512, 512, (g, w, h) => {
+      const r = aleatorio(41);
+      g.fillStyle = '#3a3024'; g.fillRect(0, 0, w, h);
+      for (let i = 0; i < 1800; i++) { const t = 40 + r() * 40; g.fillStyle = `rgba(${t + 18},${t + 8},${t - 6},.6)`; g.fillRect(r() * w, r() * h, 2 + r() * 6, 2 + r() * 4); }
+      for (let i = 0; i < 10; i++) { g.fillStyle = 'rgba(120,130,135,.28)'; g.beginPath(); g.ellipse(r() * w, r() * h, 10 + r() * 26, 5 + r() * 10, 0, 0, Math.PI * 2); g.fill(); }
+      const carril = w / 3;
+      for (let c = 0; c < 3; c++) {
+        const x0 = c * carril + 22, x1 = (c + 1) * carril - 22;
+        g.fillStyle = '#2a2016'; g.fillRect(x0 + 6, 0, 8, h); g.fillRect(x1 - 14, 0, 8, h);
+        for (let y = 0; y < h; y += 32) {
+          const t = 96 + r() * 34; g.fillStyle = `rgb(${t + 22},${t + 4},${t - 22})`; g.fillRect(x0, y + 3, x1 - x0, 22);
+          g.fillStyle = 'rgba(0,0,0,.3)'; g.fillRect(x0, y + 22, x1 - x0, 3);
+          g.fillStyle = 'rgba(40,30,20,.5)'; g.fillRect(x0 + r() * (x1 - x0 - 20), y + 6, 14, 10);
+        }
+      }
+    });
+  }
+  function texSacs() {
+    // Vores del camí: fileres de sacs terrers
+    return lienzo(256, 256, (g, w, h) => {
+      const r = aleatorio(43);
+      g.fillStyle = '#4a4030'; g.fillRect(0, 0, w, h);
+      for (let y = 0; y < h; y += 32) for (let x = (y / 32) % 2 ? -32 : 0; x < w; x += 64) {
+        const t = 120 + r() * 30; g.fillStyle = `rgb(${t + 14},${t + 4},${t - 26})`;
+        g.beginPath(); g.roundRect ? g.roundRect(x + 3, y + 3, 58, 26, 10) : g.rect(x + 3, y + 3, 58, 26); g.fill();
+        g.fillStyle = 'rgba(0,0,0,.22)'; g.fillRect(x + 8, y + 22, 48, 4);
+        g.strokeStyle = 'rgba(60,45,30,.6)'; g.lineWidth = 2; g.beginPath(); g.moveTo(x + 10, y + 8); g.lineTo(x + 10, y + 24); g.stroke();
+      }
+    });
+  }
+  // Façana d'una casa en ruïnes (com les de Roye el 1918): maó i arrebossat esquerdat i finestres buides.
+  // luces=true: mapa emissiu (gairebé tot fosc, alguna finestra amb un llum d'oli)
+  function texRuina(semilla, plantas, luces) {
+    const r = aleatorio(semilla * 23 + 5);
+    return lienzo(256, 512, (g, w, h) => {
+      if (luces) { g.fillStyle = '#000'; g.fillRect(0, 0, w, h); }
+      else {
+        g.fillStyle = ['#8a6a52', '#7a5a46', '#9a8268', '#6e5444'][semilla % 4]; g.fillRect(0, 0, w, h);
+        for (let y = 0; y < h; y += 10) for (let x = (y / 10) % 2 ? -12 : 0; x < w; x += 24) { const t = r() * 30 - 15; g.fillStyle = `rgba(${t > 0 ? '255,220,190' : '0,0,0'},${Math.abs(t) / 120})`; g.fillRect(x + 1, y + 1, 22, 8); }
+        for (let i = 0; i < 5; i++) { g.fillStyle = `rgba(200,186,160,${.35 + r() * .3})`; g.fillRect(r() * w * .8, r() * h * .8, 40 + r() * 80, 30 + r() * 90); }
+        g.strokeStyle = 'rgba(20,14,10,.55)'; g.lineWidth = 2;
+        for (let i = 0; i < 6; i++) { let x = r() * w, y = r() * h; g.beginPath(); g.moveTo(x, y); for (let k = 0; k < 5; k++) { x += (r() - .5) * 30; y += 10 + r() * 20; g.lineTo(x, y); } g.stroke(); }
+        for (let i = 0; i < 30; i++) { g.fillStyle = `rgba(15,12,10,${r() * .25})`; g.fillRect(r() * w, 0, 8 + r() * 20, h * (.1 + r() * .4)); }
+      }
+      const alto = (h - 20) / plantas;
+      for (let p = 0; p < plantas; p++) for (let v = 0; v < 2; v++) {
+        // la mateixa decisió a la passada de color i a la de llum (generador propi per finestra)
+        const x = 40 + v * 120, y = h - (p + 1) * alto + 16, aw = 56, ah = alto - 40, encesa = ((Math.sin((semilla * 131 + p * 7 + v) * 127.1) * 43758.5453) % 1 + 1) % 1 < .12;
+        if (luces) { if (encesa) { g.fillStyle = '#6a3c18'; g.fillRect(x + 4, y + 4, aw - 8, ah - 8); } continue; }
+        g.fillStyle = '#d0c0a0'; g.fillRect(x - 5, y - 5, aw + 10, 6);
+        g.fillStyle = encesa ? '#a86a34' : '#0e0c0b'; g.fillRect(x, y, aw, ah);
+        if (r() < .5) { g.fillStyle = '#3a2a1e'; g.fillRect(x + (r() < .5 ? 0 : aw - 12), y, 12, ah * (.5 + r() * .5)); }
+      }
+      if (!luces) for (let i = 0; i < 4; i++) {
+        g.fillStyle = '#100c0a'; g.beginPath(); const cx = r() * w, cy = r() * h * .9, rr = 6 + r() * 18;
+        for (let k = 0; k < 9; k++) { const a = k / 9 * Math.PI * 2, d = rr * (.6 + r() * .6); if (k) g.lineTo(cx + Math.cos(a) * d, cy + Math.sin(a) * d); else g.moveTo(cx + Math.cos(a) * d, cy + Math.sin(a) * d); }
+        g.fill();
+      }
+    });
+  }
+  function texTelegrama() {
+    return lienzo(128, 88, (g, w, h) => {
+      g.fillStyle = '#efe4c8'; g.fillRect(0, 0, w, h);
+      g.strokeStyle = '#a0261d'; g.lineWidth = 4; g.strokeRect(4, 4, w - 8, h - 8);
+      g.fillStyle = '#a0261d'; g.font = `800 20px ${F_DISPLAY}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('TELEGRAMA', w / 2, 22);
+      g.fillStyle = 'rgba(30,26,20,.75)'; for (let k = 0; k < 3; k++) g.fillRect(16, 42 + k * 12, w - 32 - (k === 2 ? 30 : 0), 4);
+    });
+  }
+  function texPremsa() {
+    return lienzo(128, 80, (g, w, h) => {
+      g.fillStyle = '#efe4c8'; g.fillRect(0, 0, w, h);
+      g.fillStyle = '#a0261d'; g.fillRect(0, 0, w, 12); g.fillRect(0, h - 12, w, 12);
+      g.fillStyle = '#1c1a14'; g.font = `800 30px ${F_DISPLAY}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('PREMSA', w / 2, h / 2 + 1);
+    });
+  }
+  function texRetolGG(texto, color, fondo, w, h, mida) {
+    return lienzo(w, h, (g) => {
+      g.fillStyle = fondo; g.fillRect(0, 0, w, h);
+      g.strokeStyle = color; g.lineWidth = 6; g.strokeRect(10, 10, w - 20, h - 20);
+      g.fillStyle = color; g.textAlign = 'center'; g.textBaseline = 'middle';
+      let fs = mida; g.font = `800 ${fs}px ${F_DISPLAY}`;
+      while (g.measureText(texto).width > w - 50 && fs > 16) { fs -= 2; g.font = `800 ${fs}px ${F_DISPLAY}`; }
+      g.fillText(texto, w / 2, h / 2 + 3);
+    });
+  }
+  // Peces fusionades amb colors per vèrtex (una crida de dibuix per objecte)
+  const B3 = (w, h, d) => new THREE.BoxGeometry(w, h, d);
+  function partesSacs(ancho, files, z0, tons) {
+    const p = [], r = aleatorio(Math.round(ancho * 100) + files);
+    for (let f = 0; f < files; f++) {
+      const n = Math.max(1, Math.floor(ancho / .9) - (f % 2));
+      for (let k = 0; k < n; k++) p.push({ geo: B3(.5, .3, .86), p: [0, .15 + f * .3, z0 - (n - 1) * .45 + k * .9], r: [(r() - .5) * .08, (r() - .5) * .2, 0], c: tons[Math.floor(r() * tons.length)] });
+    }
+    return p;
+  }
+  const TONS_SAC = [0x9a8a62, 0x8a7a56, 0xa8966a, 0x7e7050];
+  // Elements a banda i banda del camí: cases en ruïnes, arbres morts, murs de sacs i filferrades (es reciclen com les cases de París)
+  function construirRuinas() {
+    const fondoE = 6, facC = {}, facE = {};
+    const lateral = (lado, x0, semilla, escala) => {
+      const rnd = aleatorio(semilla);
+      let pos = -10; const lista = [];
+      while (pos < VISTA + 30) {
+        const tipo = rnd(), obj = new THREE.Group(), hacia = -lado;
+        let ancho;
+        if (tipo < .5) {
+          // casa en ruïnes: mur de façana amb la part de dalt trencada, bigues del sostre i runa al peu
+          ancho = (5 + Math.floor(rnd() * 4)) * escala;
+          const plantas = 2 + Math.floor(rnd() * 2), k = Math.floor(rnd() * 4), clave = `${k}-${plantas}`;
+          if (!facC[clave]) { facC[clave] = textura(texRuina(k + 1, plantas, false)); facE[clave] = textura(texRuina(k + 1, plantas, true)); }
+          const alto = (1.2 + plantas * 2.9) * escala;
+          const cuerpo = new THREE.Mesh(new THREE.BoxGeometry(fondoE * escala, alto, ancho - .1), new THREE.MeshStandardMaterial({ map: facC[clave], emissive: 0xffa050, emissiveMap: facE[clave], emissiveIntensity: 1.2, roughness: .95 }));
+          cuerpo.position.y = alto / 2; cuerpo.receiveShadow = true; obj.add(cuerpo);
+          const p = [];
+          // coronament esglaonat: trossos de mur d'alçades diferents
+          const trossos = 3 + Math.floor(rnd() * 3), pas = (ancho - .1) / trossos;
+          for (let t = 0; t < trossos; t++) { const ht = (rnd() < .35 ? 0 : .4 + rnd() * 2.2) * escala; if (ht) p.push({ geo: B3(fondoE * escala * (.3 + rnd() * .7), ht, pas - .05), p: [hacia * fondoE * escala * .2, alto + ht / 2, -(ancho - .1) / 2 + pas * (t + .5)], c: 0x7a5a46 }); }
+          // bigues del sostre que sobresurten
+          for (let b = 0; b < 2 + Math.floor(rnd() * 2); b++) p.push({ geo: B3(.16, .16, 2.6 * escala), p: [hacia * (rnd() * 2), alto + .2, (rnd() - .5) * (ancho - 2)], r: [(rnd() - .5) * .8, rnd() * 3, (rnd() - .5) * .6], c: 0x3a2a1e });
+          // runa al peu de la façana
+          for (let q = 0; q < 6; q++) p.push({ geo: new THREE.DodecahedronGeometry((.25 + rnd() * .45) * escala, 0), p: [hacia * (fondoE * escala / 2 + .3), .15, (rnd() - .5) * (ancho - 1)], r: [rnd() * 3, rnd() * 3, 0], c: [0x6a5446, 0x8a7a68, 0x5a4a3c][Math.floor(rnd() * 3)] });
+          const m = new THREE.Mesh(fusionar(p), MAT.vcolGG); m.castShadow = true; m.receiveShadow = true; obj.add(m);
+        } else if (tipo < .72) {
+          // arbre mort, sense fulles, amb branques trencades
+          ancho = 3 * escala;
+          const hT = (4 + rnd() * 5) * escala, p = [];
+          p.push({ geo: new THREE.CylinderGeometry(.14 * escala, .32 * escala, hT, 7), p: [0, hT / 2, 0], r: [(rnd() - .5) * .12, 0, (rnd() - .5) * .16], c: 0x3a3028 });
+          for (let b = 0; b < 1 + Math.floor(rnd() * 3); b++) { const lb = (1.2 + rnd() * 1.6) * escala, a = rnd() * Math.PI * 2, y = hT * (.5 + rnd() * .4); p.push({ geo: new THREE.CylinderGeometry(.04 * escala, .1 * escala, lb, 5), p: [Math.cos(a) * lb * .35, y + lb * .3, Math.sin(a) * lb * .35], r: [Math.sin(a) * .9, 0, -Math.cos(a) * .9], c: 0x3a3028 }); }
+          p.push({ geo: new THREE.CylinderGeometry(1.4 * escala, 1.8 * escala, .25, 10), p: [0, .05, 0], c: 0x2e261c });   // terra remoguda
+          const m = new THREE.Mesh(fusionar(p), MAT.vcolGG); m.castShadow = true; obj.add(m);
+        } else {
+          // mur de sacs terrers amb una filferrada al davant
+          ancho = (4 + Math.floor(rnd() * 4)) * escala;
+          const p = partesSacs(ancho, 3 + Math.floor(rnd() * 2), 0, TONS_SAC).map((x) => ({ ...x, p: [x.p[0] - hacia * .2, x.p[1], x.p[2]] }));
+          for (let k = 0; k <= Math.floor(ancho / 1.6); k++) {
+            const z = -ancho / 2 + .4 + k * 1.6;
+            p.push({ geo: new THREE.CylinderGeometry(.04, .05, 1.3, 5), p: [hacia * 1.1, .65, z], c: 0x4a3828 });
+          }
+          for (const y of [.45, .9]) p.push({ geo: new THREE.CylinderGeometry(.015, .015, ancho - .6, 4), p: [hacia * 1.1, y, 0], r: [Math.PI / 2, 0, 0], c: 0x6a6a66 });
+          const m = new THREE.Mesh(fusionar(p), MAT.vcolGG); m.castShadow = true; m.receiveShadow = true; obj.add(m);
+        }
+        obj.position.x = lado * x0;
+        obj.userData = { pos: pos + ancho / 2, ancho };
+        escena.add(obj); edificios.push(obj); lista.push(obj);
+        pos += ancho + (rnd() < .4 ? 1 + rnd() * 3 : .3);
+      }
+      const largoLado = pos + 10;
+      lista.forEach((c) => { c.userData.largoLado = largoLado; });
+    };
+    for (const lado of [-1, 1]) {
+      lateral(lado, CALLE / 2 + ACERA + fondoE / 2, lado > 0 ? 61 : 37, 1);
+      lateral(lado, CALLE / 2 + ACERA + fondoE * 1.8 + 6, lado > 0 ? 19 : 83, 1.5);
+    }
+  }
+  // Pals de telègraf a banda i banda, amb els cables fins al pal següent i un fanal de trinxera penjat sobre el camí
+  function construirPalsTelegraf() {
+    const ext = CALLE / 2 + ACERA * .5;
+    for (let i = 0; i * PASO_FAROLA < VISTA + 20; i++) {
+      const f = new THREE.Group(), costat = i % 2 ? 1 : -1;
+      for (const l of [-1, 1]) {
+        const pal = new THREE.Mesh(new THREE.CylinderGeometry(.09, .12, 6.4, 7), MAT.palFusta); pal.position.set(l * ext, 3.2, 0); f.add(pal);
+        const trav = new THREE.Mesh(new THREE.BoxGeometry(1.1, .1, .1), MAT.palFusta); trav.position.set(l * ext, 6, 0); f.add(trav);
+        for (const dx of [-.45, .45]) {
+          const aill = new THREE.Mesh(new THREE.CylinderGeometry(.04, .05, .12, 6), MAT.aillant); aill.position.set(l * ext + dx, 6.11, 0); f.add(aill);
+          const pts = []; for (let k = 0; k <= 6; k++) pts.push(new THREE.Vector3(l * ext + dx, 6.15 - Math.sin(k / 6 * Math.PI) * .45, -k / 6 * PASO_FAROLA));
+          f.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), MAT.cuerda));
+        }
+      }
+      const brazo = new THREE.Mesh(new THREE.BoxGeometry(1.3, .08, .08), MAT.palFusta); brazo.position.set(costat * (ext - .6), 5.1, 0); f.add(brazo);
+      const farol = new THREE.Mesh(new THREE.BoxGeometry(.28, .38, .28), MAT.fanalGG); farol.position.set(costat * (ext - 1.1), 4.75, 0); f.add(farol);
+      const tapa = new THREE.Mesh(new THREE.ConeGeometry(.26, .2, 4), MAT.hierro); tapa.position.set(costat * (ext - 1.1), 5.02, 0); tapa.rotation.y = Math.PI / 4; f.add(tapa);
+      const halo = new THREE.Sprite(MAT.brillo); halo.scale.set(2.6, 2.6, 1); halo.position.copy(farol.position); f.add(halo);
+      f.userData = { pos: i * PASO_FAROLA + 6, farol };
+      escena.add(f); farolas.push(f);
+    }
+  }
+  // La meta: l'oficina de telègrafs d'un poble de la rereguarda, protegida amb sacs terrers
+  function construirTelegrafs() {
+    bastilla = new THREE.Group();
+    const edif = new THREE.Mesh(new THREE.BoxGeometry(26, 9, 6), MAT.maoOficina); edif.position.set(0, 4.5, -1.5); edif.castShadow = true; bastilla.add(edif);
+    const f = new THREE.Shape(); f.moveTo(-14, 0); f.lineTo(14, 0); f.lineTo(0, 4.2); f.lineTo(-14, 0);
+    const teulada = new THREE.Mesh(new THREE.ExtrudeGeometry(f, { depth: 7, bevelEnabled: false }), MAT.teuladaGG); teulada.position.set(0, 9, -5); bastilla.add(teulada);
+    const cornisa = new THREE.Mesh(new THREE.BoxGeometry(27, .5, 6.6), MAT.piedraClaraGG); cornisa.position.set(0, 9, -1.5); bastilla.add(cornisa);
+    // porta al centre i finestres il·luminades
+    const porta = new THREE.Mesh(new THREE.BoxGeometry(3, 4.4, .2), MAT.foscorGG); porta.position.set(0, 2.2, 1.55); bastilla.add(porta);
+    const llumP = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 4), new THREE.MeshBasicMaterial({ color: 0xd88a40, transparent: true, opacity: .4 })); llumP.position.set(0, 2.1, 1.66); bastilla.add(llumP);
+    const ventanas = new THREE.InstancedMesh(new THREE.PlaneGeometry(1.4, 2), new THREE.MeshBasicMaterial({ color: 0xf0b060 }), 12);
+    const m4 = new THREE.Matrix4(); let iv = 0;
+    for (const lado of [-1, 1]) for (let k = 0; k < 3; k++) for (let fl = 0; fl < 2; fl++) ventanas.setMatrixAt(iv++, m4.makeTranslation(lado * (4.5 + k * 3.2), 2.4 + fl * 4, 1.52));
+    bastilla.add(ventanas);
+    const retol = new THREE.Mesh(new THREE.PlaneGeometry(11, 1.6), new THREE.MeshBasicMaterial({ map: textura(texRetolGG(String(J.objetivo || 'Telègrafs').replace(/^(l'|la |el |les |els )/i, '').toUpperCase(), '#efe4c8', '#1c1a14', 1024, 150, 100)), toneMapped: false }));
+    retol.position.set(0, 6.6, 1.53); bastilla.add(retol);
+    // pals de telègraf amb molts cables que arriben a l'oficina
+    for (const lado of [-1, 1]) {
+      const pal = new THREE.Mesh(new THREE.CylinderGeometry(.14, .18, 13, 8), MAT.palFusta); pal.position.set(lado * 15, 6.5, 0); bastilla.add(pal);
+      for (let k = 0; k < 3; k++) { const t = new THREE.Mesh(new THREE.BoxGeometry(2, .12, .12), MAT.palFusta); t.position.set(lado * 15, 11 + k * .7, 0); bastilla.add(t); }
+      for (let k = 0; k < 4; k++) { const pts = [new THREE.Vector3(lado * (14.2 + k * .5), 12.3, 0), new THREE.Vector3(lado * 9, 10.6, .6), new THREE.Vector3(lado * 4, 9.6, 1.4)]; bastilla.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), MAT.cuerda)); }
+    }
+    // murs de sacs terrers a banda i banda de l'entrada
+    for (const lado of [-1, 1]) {
+      const p = partesSacs(7, 4, 0, TONS_SAC).map((x) => ({ ...x, p: [x.p[2] + lado * 8.5, x.p[1], 3.2 + x.p[0]], r: [x.r[0], x.r[1] + Math.PI / 2, x.r[2]] }));
+      const m = new THREE.Mesh(fusionar(p), MAT.vcolGG); m.castShadow = true; bastilla.add(m);
+    }
+    // terra: les passarel·les continuen fins a la porta i al voltant hi ha fang
+    const largoPlaza = BASTILLA_TRAS_META + PLAZA_ANTES_META - 1.5;
+    const texP = textura(texPassarela(), true); texP.repeat.set(1, largoPlaza / CALLE);
+    const pas = new THREE.Mesh(new THREE.PlaneGeometry(CALLE, largoPlaza), new THREE.MeshStandardMaterial({ map: texP, roughness: .95 }));
+    pas.rotation.x = -Math.PI / 2; pas.position.set(0, .012, 1.5 + largoPlaza / 2); pas.receiveShadow = true; bastilla.add(pas);
+    const fang = new THREE.Mesh(new THREE.PlaneGeometry(90, largoPlaza), MAT.fang); fang.rotation.x = -Math.PI / 2; fang.position.set(0, .006, 1.5 + largoPlaza / 2); fang.receiveShadow = true; bastilla.add(fang);
+    // rètol de l'arribada (fa el paper de la bandera de la Bastilla)
+    const texPanel = textura(texRetolGG(J.textoLlegada || 'Crònica enviada!', '#1c1a14', '#efe4c8', 1024, 200, 100));
+    bandera = new THREE.Mesh(new THREE.PlaneGeometry(10, 1.95), new THREE.MeshBasicMaterial({ map: texPanel, toneMapped: false }));
+    bandera.userData.base = bandera.geometry.attributes.position.array.slice();
+    bandera.position.set(0, 12, 2); bandera.visible = false; bastilla.add(bandera);
+    // soldats i civils que celebren la notícia (una sola geometria)
+    multitud = new THREE.Mesh(geometriaMultitud('front'), MAT.soldado); multitud.castShadow = true; bastilla.add(multitud);
+    const llumE = new THREE.PointLight(0xffb060, 70, 34, 2); llumE.position.set(0, 5, 10); bastilla.add(llumE);
+    for (const lado of [-1, 1]) { const h = new THREE.Sprite(MAT.brillo); h.scale.set(2.4, 2.4, 1); h.position.set(lado * 2.6, 4.6, 2); bastilla.add(h); }
+  }
+  // Obstacles: barricades de sacs terrers, cavalls de frisa amb filferro o piles de caixes
+  function crearObstFront(o) {
+    const g = new THREE.Group();
+    if (o.v < .4) {
+      const p = partesSacs(1.9, 4, 0, TONS_SAC).map((x) => ({ ...x, p: [x.p[2], x.p[1], x.p[0]], r: [x.r[0], x.r[1] + Math.PI / 2, x.r[2]] }));
+      const m = new THREE.Mesh(fusionar(p), MAT.vcolGGClar); g.add(m);
+    } else if (o.v < .72) {
+      const p = [], FUSTA = 0x7a5a3a, FIL = 0x9a9a92;
+      for (const x of [-.75, .75]) for (const s2 of [-1, 1]) p.push({ geo: B3(.1, 1.5, .1), p: [x, .6, 0], r: [s2 * .7, 0, 0], c: FUSTA });
+      p.push({ geo: B3(1.8, .1, .1), p: [0, .6, 0], c: FUSTA });
+      for (let k = 0; k < 7; k++) p.push({ geo: new THREE.TorusGeometry(.38, .015, 4, 14), p: [-.8 + k * .27, .62, 0], r: [0, Math.PI / 2 + (k % 2) * .2, 0], c: FIL });
+      const m = new THREE.Mesh(fusionar(p), MAT.vcolGGClar); g.add(m);
+    } else {
+      const c1 = new THREE.Mesh(new THREE.BoxGeometry(1, .7, .7), MAT.madera); c1.position.set(-.4, .35, 0); g.add(c1);
+      const c2 = new THREE.Mesh(new THREE.BoxGeometry(.9, .7, .7), MAT.maderaOscura); c2.position.set(.5, .35, .1); c2.rotation.y = .25; g.add(c2);
+      const c3 = new THREE.Mesh(new THREE.BoxGeometry(.9, .6, .6), MAT.madera); c3.position.set(0, 1, 0); c3.rotation.y = -.35; g.add(c3);
+      const halo = new THREE.Sprite(MAT.brillo); halo.scale.set(1.3, 1.3, 1); halo.position.set(-.6, 1.4, .3); g.add(halo);
+    }
+    g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+    g.rotation.y = (o.v - .5) * .3;
+    return g;
+  }
+  function crearTelegrama() {
+    const g = new THREE.Group();
+    const full = new THREE.Mesh(new THREE.BoxGeometry(.62, .42, .03), [MAT.papelCanto, MAT.papelCanto, MAT.papelCanto, MAT.papelCanto, MAT.telegrama, MAT.telegrama]);
+    full.castShadow = true; g.add(full);
+    const halo = new THREE.Sprite(MAT.brillo); halo.scale.set(1.1, 1.1, 1); g.add(halo);
+    return g;
+  }
+  // Bengales llunyanes que cauen lentament al cel del front
+  const bengales = [];
+  function crearBengales() {
+    for (let i = 0; i < 3; i++) {
+      const sp = new THREE.Sprite(MAT.bengala.clone()); sp.scale.set(5, 5, 1);
+      sp.userData = { x: (i - 1) * 70 + (Math.random() - .5) * 30, y: 30 + Math.random() * 25, fase: Math.random() };
+      escena.add(sp); bengales.push(sp);
+    }
+  }
+  function animarBengales(dt) {
+    for (const sp of bengales) {
+      const u = sp.userData;
+      u.fase += (dt || 0) * .06;
+      if (u.fase > 1) { u.fase = 0; u.x = (Math.random() - .5) * 180; u.y = 34 + Math.random() * 22; }
+      sp.position.set(u.x, u.y - u.fase * 22, -220);
+      sp.material.opacity = Math.sin(u.fase * Math.PI);
+    }
+  }
+
   // --- Materiales compartidos ---
   const MAT = {};
   function materiales() {
@@ -1027,6 +1302,26 @@ const DATOS = /*__DATOS__*/null;
       MAT.lato = new THREE.MeshStandardMaterial({ color: 0xd8b060, roughness: .3, metalness: .8 });
       MAT.xemeneiaLoco = new THREE.MeshStandardMaterial({ color: 0x6a645c, roughness: .35, metalness: .6, emissive: 0x2a2018, emissiveIntensity: .7 });
     }
+    if (GG) {
+      texturas.telegrama = textura(texTelegrama());
+      MAT.vcolGG = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .92, emissive: 0x1e1810, emissiveIntensity: .8 });
+      MAT.vcolGGClar = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .85, emissive: 0x3a2c18, emissiveIntensity: .9 });   // obstacles: es distingeixen al capvespre
+      MAT.palFusta = new THREE.MeshStandardMaterial({ color: 0x4a3828, roughness: .9 });
+      MAT.aillant = new THREE.MeshStandardMaterial({ color: 0xd8dcd0, roughness: .3 });
+      MAT.fanalGG = new THREE.MeshStandardMaterial({ color: 0xffc070, emissive: 0xffa040, emissiveIntensity: 2.4 });
+      MAT.caqui = new THREE.MeshStandardMaterial({ color: 0x8a7a52, roughness: .85 });
+      MAT.caquiFosc = new THREE.MeshStandardMaterial({ color: 0x5a5038, roughness: .85 });
+      MAT.cuir = new THREE.MeshStandardMaterial({ color: 0x5a3a22, roughness: .6 });
+      MAT.gorra = new THREE.MeshStandardMaterial({ color: 0x4a4036, roughness: .8 });
+      MAT.telegrama = new THREE.MeshStandardMaterial({ map: texturas.telegrama, emissive: 0xffffff, emissiveMap: texturas.telegrama, emissiveIntensity: .45, roughness: .7 });
+      MAT.papelCanto = new THREE.MeshStandardMaterial({ color: 0xe8dcc0, roughness: .8 });
+      MAT.maoOficina = new THREE.MeshStandardMaterial({ color: 0x8a5a40, roughness: .9, emissive: 0x1a0e08, emissiveIntensity: .6 });
+      MAT.piedraClaraGG = new THREE.MeshStandardMaterial({ color: 0xc8b898, roughness: .85 });
+      MAT.teuladaGG = new THREE.MeshStandardMaterial({ color: 0x4a3a34, roughness: .85, flatShading: true });
+      MAT.foscorGG = new THREE.MeshStandardMaterial({ color: 0x120c08, roughness: 1 });
+      MAT.fang = new THREE.MeshStandardMaterial({ color: 0x3a3024, roughness: 1 });
+      MAT.bengala = new THREE.SpriteMaterial({ map: texturas.brillo, color: 0xfff4d8, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, fog: false });
+    }
   }
 
   // --- Montaje de la escena ---
@@ -1035,17 +1330,17 @@ const DATOS = /*__DATOS__*/null;
     const fondo = new THREE.Color(C.shell);
     escena.background = fondo;
     // Niebla nocturna algo más clara que el fondo de la app: la escena se ve más y la distancia sigue difuminada
-    const colorNiebla = PCB ? new THREE.Color(C.shell).lerp(new THREE.Color(0x1c6a5a), .35) : IND ? new THREE.Color(C.shell).lerp(new THREE.Color(0x9a6a48), .42) : new THREE.Color(C.shell).lerp(new THREE.Color(0x4a5a8a), .4);
+    const colorNiebla = PCB ? new THREE.Color(C.shell).lerp(new THREE.Color(0x1c6a5a), .35) : GG ? new THREE.Color(C.shell).lerp(new THREE.Color(0x8a7a5e), .42) : IND ? new THREE.Color(C.shell).lerp(new THREE.Color(0x9a6a48), .42) : new THREE.Color(C.shell).lerp(new THREE.Color(0x4a5a8a), .4);
     escena.background = colorNiebla;
     escena.fog = new THREE.Fog(colorNiebla, 34, VISTA + 20);
     camara = new THREE.PerspectiveCamera(60, 1, .1, 400);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = PCB ? 1.45 : IND ? 1.55 : 1.65;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = PCB ? 1.45 : (IND || GG) ? 1.55 : 1.65;
     renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     materiales();
 
-    escena.add(PCB ? new THREE.HemisphereLight(0x8fe6d8, 0x0a2418, 1.5) : IND ? new THREE.HemisphereLight(0xffc89a, 0x2a1c12, 1.4) : new THREE.HemisphereLight(0x8a9ad0, 0x3a2e22, 1.4));
-    luna = new THREE.DirectionalLight(PCB ? 0xcff4ff : IND ? 0xffbf88 : 0xc4d0ff, 1.4);
+    escena.add(PCB ? new THREE.HemisphereLight(0x8fe6d8, 0x0a2418, 1.5) : GG ? new THREE.HemisphereLight(0xd8c8a8, 0x2a2418, 1.4) : IND ? new THREE.HemisphereLight(0xffc89a, 0x2a1c12, 1.4) : new THREE.HemisphereLight(0x8a9ad0, 0x3a2e22, 1.4));
+    luna = new THREE.DirectionalLight(PCB ? 0xcff4ff : IND ? 0xffbf88 : GG ? 0xe8d0a8 : 0xc4d0ff, 1.4);
     luna.position.set(-12, 22, 8); luna.castShadow = true;
     luna.shadow.mapSize.set(1024, 1024);
     Object.assign(luna.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: 1, far: 70 });
@@ -1056,8 +1351,10 @@ const DATOS = /*__DATOS__*/null;
 
     // Fàbriques: sol de capvespre enmig del fum
     if (IND) { const sol = new THREE.Mesh(new THREE.CircleGeometry(16, 32), new THREE.MeshBasicMaterial({ color: 0xf0a060, fog: false, transparent: true, opacity: .55 })); sol.position.set(-150, 42, -300); escena.add(sol); }
+    // Front: sol apagat darrere els núvols, baix a l'horitzó
+    if (GG) { const sol = new THREE.Mesh(new THREE.CircleGeometry(14, 32), new THREE.MeshBasicMaterial({ color: 0xe8c890, fog: false, transparent: true, opacity: .35 })); sol.position.set(120, 30, -300); escena.add(sol); }
     // Cielo: estrellas lejanas y luna (solo en París)
-    if (!PCB && !IND) {
+    if (!PCB && !IND && !GG) {
     const n = 500, pos = new Float32Array(n * 3);
     for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI - Math.PI / 2, b = Math.random() * .45 + .06; pos[i * 3] = Math.sin(a) * 300; pos[i * 3 + 1] = Math.sin(b) * 300; pos[i * 3 + 2] = -Math.cos(a) * 300; }
     const gEst = new THREE.BufferGeometry(); gEst.setAttribute('position', new THREE.BufferAttribute(pos, 3));
@@ -1069,21 +1366,21 @@ const DATOS = /*__DATOS__*/null;
 
     grupoPista = new THREE.Group(); escena.add(grupoPista);
     // Calle de adoquines (la textura se desplaza para dar sensación de avance)
-    texturas.adoquines = textura(PCB ? texPCB() : IND ? texVia() : texAdoquines(), true);
+    texturas.adoquines = textura(PCB ? texPCB() : IND ? texVia() : GG ? texPassarela() : texAdoquines(), true);
     texturas.adoquines.repeat.set(1, VISTA / CALLE);
     suelo = new THREE.Mesh(new THREE.PlaneGeometry(CALLE, VISTA + 20), new THREE.MeshStandardMaterial({ map: texturas.adoquines, roughness: .95 }));
     suelo.rotation.x = -Math.PI / 2; suelo.position.z = -(VISTA / 2) + 10; suelo.receiveShadow = true; escena.add(suelo);
     // Aceras con bordillo
-    texturas.losas = textura(PCB ? texBordePCB() : texLosas(), true); texturas.losas.repeat.set(1, (VISTA + 20) / 3.6);
+    texturas.losas = textura(PCB ? texBordePCB() : GG ? texSacs() : texLosas(), true); texturas.losas.repeat.set(1, (VISTA + 20) / 3.6);
     for (const lado of [-1, 1]) {
       const a = new THREE.Mesh(new THREE.BoxGeometry(ACERA, .18, VISTA + 20), new THREE.MeshStandardMaterial({ map: texturas.losas, roughness: .9 }));
       a.position.set(lado * (CALLE / 2 + ACERA / 2), .09, -(VISTA / 2) + 10); a.receiveShadow = true; escena.add(a); aceras.push(a);
     }
     // Suelo más allá de las aceras
-    const tierra = new THREE.Mesh(new THREE.PlaneGeometry(200, VISTA + 20), new THREE.MeshStandardMaterial({ color: PCB ? 0x07291b : IND ? 0x231a14 : 0x1a1714, roughness: 1 }));
+    const tierra = new THREE.Mesh(new THREE.PlaneGeometry(200, VISTA + 20), new THREE.MeshStandardMaterial({ color: PCB ? 0x07291b : IND ? 0x231a14 : GG ? 0x2e261c : 0x1a1714, roughness: 1 }));
     tierra.rotation.x = -Math.PI / 2; tierra.position.set(0, -.02, -(VISTA / 2) + 10); escena.add(tierra);
 
-    if (PCB) construirComponentes(); else if (IND) construirFabricas(); else {
+    if (PCB) construirComponentes(); else if (IND) construirFabricas(); else if (GG) construirRuinas(); else {
     // Casas del París de 1789: estrechas, de alturas desiguales, con tres estilos de fachada,
     // tejados inclinados de teja o pizarra (a dos aguas hacia la calle o con buhardilla) y rótulos colgados
     const TIPOS = ['entramado', 'revoque', 'piedra'];
@@ -1135,7 +1432,7 @@ const DATOS = /*__DATOS__*/null;
       casasLado.forEach((c) => { c.userData.largoLado = largoLado; });
     }
     }
-    if (PCB) construirArcosLuz(); else if (IND) construirPorticos(); else {
+    if (PCB) construirArcosLuz(); else if (IND) construirPorticos(); else if (GG) construirPalsTelegraf(); else {
     // Faroles de aceite colgados de una cuerda sobre el centro de la calle (el alumbrado del París de 1789)
     const ext = CALLE / 2 + ACERA;
     for (let i = 0; i * PASO_FAROLA < VISTA + 20; i++) {
@@ -1150,7 +1447,7 @@ const DATOS = /*__DATOS__*/null;
       escena.add(f); farolas.push(f);
     }
     }
-    if (PCB) construirCPU(); else if (IND) construirEstacion(); else {
+    if (PCB) construirCPU(); else if (IND) construirEstacion(); else if (GG) construirTelegrafs(); else {
     // La Bastilla: torres almenadas al fondo de la calle
     bastilla = new THREE.Group();
     const muro = new THREE.Mesh(new THREE.BoxGeometry(34, 16, 8), MAT.piedra); muro.position.y = 8; bastilla.add(muro);
@@ -1203,6 +1500,7 @@ const DATOS = /*__DATOS__*/null;
     // Corredor y chispas
     corredor = crearCorredor(); escena.add(corredor);
     if (IND) crearFumLoco();
+    if (GG) crearBengales();
     const nc = 80; const pc = new Float32Array(nc * 3).fill(-999);
     const gc = new THREE.BufferGeometry(); gc.setAttribute('position', new THREE.BufferAttribute(pc, 3));
     chispasPts = new THREE.Points(gc, new THREE.PointsMaterial({ color: new THREE.Color(C.oro), size: .14, transparent: true, depthWrite: false }));
@@ -1216,7 +1514,8 @@ const DATOS = /*__DATOS__*/null;
     const g = new THREE.Group(), p = {};
     const caja = (w, h, d, m) => { const x = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); x.castShadow = true; return x; };
     // París: revolucionari (casaca blava, gorro frigi). Placa: robot «paquet de dades» (metall, visor i antena cian)
-    const M = PCB ? { torso: MAT.metal, faja: MAT.cian, cap: MAT.metal, cames: MAT.oscuro, mans: MAT.metal } : { torso: MAT.azul, faja: MAT.rojo, cap: MAT.piel, cames: MAT.crema, mans: MAT.piel };
+    // Front: corresponsal de guerra (abric caqui, gorra, cartera de cuir i banderola de PREMSA)
+    const M = PCB ? { torso: MAT.metal, faja: MAT.cian, cap: MAT.metal, cames: MAT.oscuro, mans: MAT.metal } : GG ? { torso: MAT.caqui, faja: MAT.cuir, cap: MAT.piel, cames: MAT.caquiFosc, mans: MAT.piel } : { torso: MAT.azul, faja: MAT.rojo, cap: MAT.piel, cames: MAT.crema, mans: MAT.piel };
     p.cadera = new THREE.Group(); p.cadera.position.y = .95; g.add(p.cadera);
     const torso = caja(.5, .66, .3, M.torso); torso.position.y = .38; p.cadera.add(torso);
     const faja = caja(.52, .1, .32, M.faja); faja.position.y = .08; p.cadera.add(faja);
@@ -1226,6 +1525,11 @@ const DATOS = /*__DATOS__*/null;
       const antena = new THREE.Mesh(new THREE.CylinderGeometry(.015, .015, .32, 6), MAT.oscuro); antena.position.set(0, 1.18, 0); p.cadera.add(antena);
       const punta = new THREE.Mesh(new THREE.SphereGeometry(.05, 10, 8), MAT.cian); punta.position.set(0, 1.35, 0); p.cadera.add(punta);
       const pit = caja(.2, .12, .02, MAT.cian); pit.position.set(0, .5, -.16); p.cadera.add(pit);
+    } else if (GG) {
+      const copa = new THREE.Mesh(new THREE.CylinderGeometry(.18, .18, .1, 14), MAT.gorra); copa.position.set(0, 1.0, 0); copa.castShadow = true; p.cadera.add(copa);
+      const visera = caja(.22, .03, .14, MAT.gorra); visera.position.set(0, .96, .2); p.cadera.add(visera);
+      const cartera = caja(.1, .3, .34, MAT.cuir); cartera.position.set(-.3, .12, 0); p.cadera.add(cartera);
+      const corretja = caja(.04, .8, .02, MAT.cuir); corretja.position.set(0, .45, -.16); corretja.rotation.z = .6; p.cadera.add(corretja);
     } else {
       const gorro = new THREE.Mesh(new THREE.ConeGeometry(.19, .34, 12), MAT.rojo); gorro.position.set(0, 1.05, .03); gorro.rotation.x = .55; gorro.castShadow = true; p.cadera.add(gorro);
     }
@@ -1246,12 +1550,12 @@ const DATOS = /*__DATOS__*/null;
     p.pI = pierna(-1); p.pD = pierna(1); p.bI = brazo(-1); p.bD = brazo(1);
     // Bandera tricolor en la mano derecha
     const asta = new THREE.Mesh(new THREE.CylinderGeometry(.025, .025, 1.9, 6), PCB ? MAT.oscuro : MAT.maderaOscura); asta.position.set(0, .2, 0); p.bD.add(asta);
-    texturas.bandera = textura(PCB ? texDatos() : texBandera());  // a la placa porta un panell de dades
+    texturas.bandera = textura(PCB ? texDatos() : GG ? texPremsa() : texBandera());  // a la placa porta un panell de dades
     p.telaGeo = new THREE.PlaneGeometry(.85, .55, 12, 4);
     p.telaBase = p.telaGeo.attributes.position.array.slice();
     const tela = new THREE.Mesh(p.telaGeo, new THREE.MeshStandardMaterial({ map: texturas.bandera, side: THREE.DoubleSide, roughness: .8, emissive: 0xffffff, emissiveMap: texturas.bandera, emissiveIntensity: .45 }));
     tela.position.set(.44, .88, 0); tela.castShadow = true; p.bD.add(tela);
-    if (PCB) {  // el panell es veu de darrere: la cara posterior porta la textura girada perquè els bits no surtin al revés
+    if (PCB || GG) {  // el panell es veu de darrere: la cara posterior porta la textura girada perquè els bits no surtin al revés
       tela.material.side = THREE.FrontSide;
       const texR = texturas.bandera.clone(); texR.wrapS = THREE.RepeatWrapping; texR.repeat.x = -1; texR.needsUpdate = true;
       const revers = new THREE.Mesh(p.telaGeo, new THREE.MeshStandardMaterial({ map: texR, side: THREE.BackSide, roughness: .8, emissive: 0xffffff, emissiveMap: texR, emissiveIntensity: .45 }));
@@ -1331,9 +1635,10 @@ const DATOS = /*__DATOS__*/null;
   }
   function geometriaMultitud(estilo) {
     const ind = estilo === 'industrial';   // 1830: barrets de copa i gorres, sense piques
+    const front = estilo === 'front';      // 1918: soldats amb casc i civils amb gorra, sense armes
     const r = aleatorio(2024), partes = [];
     const B = (w, h, d) => new THREE.BoxGeometry(w, h, d);
-    const ropas = [0x2a3c7a, 0x6a4a30, 0x5a5a5a, 0x7a2a22, 0x3a4a2a, 0x8a7a5a];
+    const ropas = front ? [0x7a6c48, 0x6a6a58, 0x5a6a80, 0x4a4030, 0x8a7a52, 0x6a5a44] : [0x2a3c7a, 0x6a4a30, 0x5a5a5a, 0x7a2a22, 0x3a4a2a, 0x8a7a5a];
     for (let i = 0; i < 26; i++) {
       const lado = i % 2 ? 1 : -1;
       const x = lado * (4.5 + r() * 24), z = 12 + r() * 12, rot = -lado * (.4 + r() * .5) + Math.PI;
@@ -1346,23 +1651,26 @@ const DATOS = /*__DATOS__*/null;
       pieza(B(.34, .8, .22), [0, .4, 0], 0x3a2e24);                 // piernas
       pieza(B(.46, .62, .28), [0, 1.1, 0], ropa);                   // chaqueta
       pieza(new THREE.SphereGeometry(.15, 8, 6), [0, 1.56, 0], 0xe0b890);
-      if (ind) {
+      if (front) {
+        if (r() < .6) { pieza(new THREE.CylinderGeometry(.27, .27, .03, 14), [0, 1.7, 0], 0x4a4a3a); pieza(new THREE.CylinderGeometry(.13, .17, .11, 12), [0, 1.76, 0], 0x4a4a3a); }   // casc
+        else pieza(new THREE.CylinderGeometry(.17, .17, .07, 10), [0, 1.7, .03], 0x4a4036);                                                                                         // gorra
+      } else if (ind) {
         if (r() < .55) { pieza(new THREE.CylinderGeometry(.13, .13, .3, 10), [0, 1.84, 0], 0x161616); pieza(new THREE.CylinderGeometry(.21, .21, .03, 12), [0, 1.69, 0], 0x161616); }  // barret de copa
         else pieza(new THREE.CylinderGeometry(.17, .17, .07, 10), [0, 1.7, .03], 0x4a4036);                                                                                          // gorra
       } else if (r() < .6) pieza(new THREE.ConeGeometry(.16, .3, 8), [0, 1.78, .03], 0xb3202a, [.5, 0, 0]);   // gorro frigio
       else pieza(new THREE.CylinderGeometry(.24, .24, .08, 3), [0, 1.72, 0], 0x161616);                // tricornio
       pieza(B(.1, .5, .11), [-.28, brazoArriba ? 1.6 : 1.12, 0], ropa, [0, 0, brazoArriba ? -.3 : 0]);
       pieza(B(.1, .5, .11), [.28, brazoArriba ? 1.6 : 1.12, 0], ropa, [0, 0, brazoArriba ? .3 : 0]);
-      if (!ind && r() < .45) { pieza(B(.05, 2.6, .05), [.34, 1.4, 0], 0x5a3a22); pieza(new THREE.ConeGeometry(.06, .3, 5), [.34, 2.85, 0], 0xa0a6ac); } // pica
+      if (!ind && !front && r() < .45) { pieza(B(.05, 2.6, .05), [.34, 1.4, 0], 0x5a3a22); pieza(new THREE.ConeGeometry(.06, .3, 5), [.34, 2.85, 0], 0xa0a6ac); } // pica
     }
     return fusionar(partes);
   }
   function lanzarFuego() {
     if (MJ.reducido() || !fuegos) return;
     const d = fuegos.userData, pos = fuegos.geometry.attributes.position.array, col = fuegos.geometry.attributes.color.array;
-    const cols = IND ? [new THREE.Color(C.oro).multiplyScalar(1.3), new THREE.Color(0xffffff), new THREE.Color(C.acento).multiplyScalar(1.5), new THREE.Color(0xffd27a)] : PCB ? [new THREE.Color(0x5ff3ff), new THREE.Color(0x6dffb4), new THREE.Color(0xffffff), new THREE.Color(C.oro)] : [new THREE.Color(C.azul).multiplyScalar(1.6), new THREE.Color(0xffffff), new THREE.Color(C.acento).multiplyScalar(1.4), new THREE.Color(C.oro)];
+    const cols = GG ? [new THREE.Color(0xffffff), new THREE.Color(C.oro).multiplyScalar(1.3), new THREE.Color(C.acento).multiplyScalar(1.6), new THREE.Color(0xfff0c0)] : IND ? [new THREE.Color(C.oro).multiplyScalar(1.3), new THREE.Color(0xffffff), new THREE.Color(C.acento).multiplyScalar(1.5), new THREE.Color(0xffd27a)] : PCB ? [new THREE.Color(0x5ff3ff), new THREE.Color(0x6dffb4), new THREE.Color(0xffffff), new THREE.Color(C.oro)] : [new THREE.Color(C.azul).multiplyScalar(1.6), new THREE.Color(0xffffff), new THREE.Color(C.acento).multiplyScalar(1.4), new THREE.Color(C.oro)];
     const c0 = cols[Math.floor(Math.random() * cols.length)];
-    const ox = bastilla.position.x + (Math.random() - .5) * 26, oy = (PCB ? 13 : IND ? 21 : 26) + Math.random() * 8, oz = bastilla.position.z + 2;
+    const ox = bastilla.position.x + (Math.random() - .5) * 26, oy = (PCB ? 13 : (IND || GG) ? 20 : 26) + Math.random() * 8, oz = bastilla.position.z + 2;
     for (let i = 0; i < 40; i++) {
       const k = d.siguiente; d.siguiente = (d.siguiente + 1) % d.vida.length;
       const a = Math.random() * Math.PI * 2, b = Math.acos(Math.random() * 2 - 1), v = 5 + Math.random() * 3;
@@ -1401,6 +1709,8 @@ const DATOS = /*__DATOS__*/null;
     if (o.tipo === 'moneda' && PCB) return crearBit(o);
     if (o.tipo === 'obst' && IND) return crearVagoneta(o);
     if (o.tipo === 'moneda' && IND) return crearXiling(o);
+    if (o.tipo === 'obst' && GG) return crearObstFront(o);
+    if (o.tipo === 'moneda' && GG) return crearTelegrama(o);
     if (o.tipo === 'obst') {
       const g = new THREE.Group();
       const c1 = new THREE.Mesh(new THREE.BoxGeometry(1, .9, .9), MAT.madera); c1.position.set(-.35, .45, 0); g.add(c1);
@@ -1552,7 +1862,12 @@ const DATOS = /*__DATOS__*/null;
       const u = sp.userData, k = (s.t * .22 + u.fase) % 1;
       sp.position.y = u.base + k * 7 * u.escala; sp.position.x = u.x0 + k * 2.4 * u.escala; sp.scale.setScalar((1.4 + k * 4.2) * u.escala);
     }
-    if (IND) {
+    if (GG) {
+      // Oficina de telègrafs: puja el rètol de l'arribada i la gent celebra la notícia; bengales al cel
+      bandera.visible = suave > .02; bandera.position.y = 12 + suave * 3.4;
+      multitud.position.y = s.fase === 'llegada' && !MJ.reducido() ? Math.abs(Math.sin(s.t * 7)) * .12 : 0;
+      if (!MJ.reducido()) animarBengales(dt);
+    } else if (IND) {
       // Estació: s'hissa el rètol de benvinguda i la gent celebra l'arribada del tren
       bandera.visible = suave > .02; bandera.position.y = 14 + suave * 3.4;
       multitud.position.y = s.fase === 'llegada' && !MJ.reducido() ? Math.abs(Math.sin(s.t * 7)) * .12 : 0;

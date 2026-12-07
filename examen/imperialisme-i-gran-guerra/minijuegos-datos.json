@@ -1,0 +1,717 @@
+{
+  "textos": {
+    "jugar": "Juga",
+    "pausa": "Pausa",
+    "continuar": "Continua",
+    "reiniciar": "Torna a començar",
+    "record": "Rècord",
+    "tambienTactil": "També es pot jugar amb pantalla tàctil.",
+    "victoria": "Victòria!",
+    "finPartida": "Fi de la partida",
+    "guanyes": "Guanyes",
+    "nuevoRecord": "Nou rècord!",
+    "repetir": "Repeteix",
+    "volver": "Torna a l'examen",
+    "vidas": "Vides",
+    "porta": "Porta",
+    "ai": "Ai!",
+    "encerts": "Encerts",
+    "errors": "Errors",
+    "objetos": "Objectes",
+    "ronda": "Ronda",
+    "temps": "Temps",
+    "pistaCronoTactil": "Arrossega cada fet fins a la seva data, o toca el fet i després el forat.",
+    "pistaCronoTeclado": "Arrossega cada fet fins a la seva data. Amb teclat: Tab per triar, Enter per agafar i fletxes per moure't.",
+    "deixaAqui": "Deixa'l aquí",
+    "ratxa": "Ratxa",
+    "restants": "restants",
+    "tempsEsgotat": "Temps esgotat!",
+    "triaTactil": "Toca la porta o el botó amb la resposta correcta",
+    "triaTeclat": "Tria la resposta amb 1, 2 o 3 (o fes-hi clic)",
+    "rapidesa": "Rapidesa",
+    "musica": "Música",
+    "silenciarMusica": "Silencia la música",
+    "activarMusica": "Activa la música",
+    "audio": "So",
+    "ambiente": "Ambient",
+    "efectos": "Efectes",
+    "detalleAmbiente": "Brogit de multitud i campanes llunyanes",
+    "detalleEfectos": "Telegrames, cops, redobles i fanfàrries",
+    "activat": "Activat",
+    "desactivat": "Desactivat",
+    "sinWebgl": "Aquest dispositiu no pot mostrar gràfics 3D.",
+    "sinWebglAyuda": "Prova-ho amb un altre navegador o activa l'acceleració gràfica.",
+    "volverExamenes": "Tornar als exàmens"
+  },
+  "carrera": {
+    "titulo": "La cursa del corresponsal",
+    "sufijo3d": "",
+    "escena": "front-1918",
+    "subtitulo": "És el novembre del 1918 i portes una notícia urgent. Corre per les passarel·les de la rereguarda, esquiva sacs terrers i filferrades, recull telegrames i tria la resposta correcta a cada control.",
+    "objetivo": "l'oficina de telègrafs",
+    "objeto": {
+      "plural": "Telegrames"
+    },
+    "textoLlegada": "Crònica enviada: armistici!",
+    "textoVictoria": "Crònica enviada a temps!",
+    "textoDerrota": "T'has quedat encallat al fang... Torna-ho a provar!",
+    "vidas": 3,
+    "numPuertas": 8,
+    "sonido": {
+      "preset": "revolucion",
+      "volumenMusica": 0.5,
+      "musica": {
+        "archivo": "audio/tipperary.mp3",
+        "titulo": "It's a Long, Long Way to Tipperary",
+        "interprete": "Intèrpret no indicat a Commons",
+        "anio": "1915",
+        "licencia": "Domini públic",
+        "fuente": "https://commons.wikimedia.org/wiki/File:It%27s_a_Long,_Long_Way_to_Tipperary_(1915).ogg"
+      }
+    },
+    "instrucciones": {
+      "tactil": [
+        [
+          "◀▶",
+          "Toca la meitat esquerra o dreta, o llisca, per canviar de passarel·la"
+        ],
+        [
+          "✉",
+          "Recull telegrames i esquiva sacs, filferrades i caixes"
+        ],
+        [
+          "123",
+          "A cada control et pararàs: toca la porta o el botó amb la resposta correcta"
+        ],
+        [
+          "⚡",
+          "Com més ràpid responguis, més punts"
+        ]
+      ],
+      "teclado": [
+        [
+          "← →",
+          "Canvia de passarel·la (també amb A i D)"
+        ],
+        [
+          "✉",
+          "Recull telegrames i esquiva sacs, filferrades i caixes"
+        ],
+        [
+          "123",
+          "A cada control et pararàs: tria la resposta amb 1, 2 o 3"
+        ],
+        [
+          "⚡",
+          "Com més ràpid responguis, més punts"
+        ],
+        [
+          "P",
+          "Pausa"
+        ]
+      ]
+    },
+    "puertas": [
+      {
+        "pregunta": "Quin any va començar la Gran Guerra?",
+        "opciones": [
+          "1914",
+          "1918",
+          "1905"
+        ],
+        "correcta": 0
+      },
+      {
+        "pregunta": "On van assassinar l'arxiduc Francesc Ferran?",
+        "opciones": [
+          "Berlín",
+          "Sarajevo",
+          "Petrograd"
+        ],
+        "correcta": 1
+      },
+      {
+        "pregunta": "Quin era l'imperi colonial més gran?",
+        "opciones": [
+          "El francès",
+          "L'alemany",
+          "El britànic"
+        ],
+        "correcta": 2
+      },
+      {
+        "pregunta": "On es va fer la conferència del 1885 per repartir l'Àfrica?",
+        "opciones": [
+          "Berlín",
+          "París",
+          "Viena"
+        ],
+        "correcta": 0
+      },
+      {
+        "pregunta": "Quina batalla va aturar els alemanys el 1914?",
+        "opciones": [
+          "Verdun",
+          "Marne",
+          "Somme"
+        ],
+        "correcta": 1
+      },
+      {
+        "pregunta": "Qui era el tsar de Rússia el 1917?",
+        "opciones": [
+          "Lenin",
+          "Stalin",
+          "Nicolau II"
+        ],
+        "correcta": 2
+      },
+      {
+        "pregunta": "Qui era el líder dels bolxevics?",
+        "opciones": [
+          "Lenin",
+          "Nicolau II",
+          "Wilson"
+        ],
+        "correcta": 0
+      },
+      {
+        "pregunta": "Quin any es va crear l'URSS?",
+        "opciones": [
+          "1917",
+          "1922",
+          "1919"
+        ],
+        "correcta": 1
+      },
+      {
+        "pregunta": "Quin tractat de pau es va firmar amb Alemanya?",
+        "opciones": [
+          "Sèvres",
+          "Trianon",
+          "Versalles"
+        ],
+        "correcta": 2
+      },
+      {
+        "pregunta": "Alemanya va firmar l'armistici l'11 de...",
+        "opciones": [
+          "novembre",
+          "juny",
+          "octubre"
+        ],
+        "correcta": 0
+      },
+      {
+        "pregunta": "Triple Entesa: França, Rússia i...",
+        "opciones": [
+          "Itàlia",
+          "Regne Unit",
+          "Alemanya"
+        ],
+        "correcta": 1
+      },
+      {
+        "pregunta": "Quina era la colònia britànica més important?",
+        "opciones": [
+          "Egipte",
+          "El Canadà",
+          "L'Índia"
+        ],
+        "correcta": 2
+      }
+    ],
+    "premio": {
+      "objetivo": 2600,
+      "tope": 300
+    }
+  },
+  "plataformas": {
+    "titulo": "Salts per la rereguarda",
+    "escena": "front-1918",
+    "objetivo": "l'oficina de telègrafs",
+    "subtitulo": "Salta per passarel·les i sacs terrers, salta sobre les rates i colpeja el bloc amb la resposta correcta fins a l'oficina de telègrafs.",
+    "objeto": {
+      "plural": "Telegrames"
+    },
+    "textoLlegada": "Crònica enviada!",
+    "textoVictoria": "Arribada a l'oficina de telègrafs!",
+    "textoDerrota": "Les rates t'han guanyat... Torna-ho a provar!",
+    "vidas": 3,
+    "numPreguntas": 6,
+    "hudPregunta": "Pregunta",
+    "textoSalta": "Salta",
+    "notaTeclat": "Salta i colpeja el bloc correcte, o prem 1, 2 o 3",
+    "notaTactil": "Colpeja el bloc correcte saltant, o toca'l",
+    "instrucciones": {
+      "tactil": [
+        [
+          "◀▶",
+          "Mou-te amb els botons de l'esquerra"
+        ],
+        [
+          "⤒",
+          "Salta amb el botó de la dreta"
+        ],
+        [
+          "?",
+          "A cada parada, colpeja des de sota el bloc correcte (o toca'l)"
+        ],
+        [
+          "✉",
+          "Recull telegrames i salta sobre les rates"
+        ]
+      ],
+      "teclado": [
+        [
+          "← →",
+          "Mou-te (també amb A i D)"
+        ],
+        [
+          "↑",
+          "Salta amb ↑, espai o W (més alt si el mantens)"
+        ],
+        [
+          "123",
+          "A cada parada, colpeja el bloc correcte o prem 1, 2 o 3"
+        ],
+        [
+          "✉",
+          "Recull telegrames i salta sobre les rates"
+        ],
+        [
+          "P",
+          "Pausa"
+        ]
+      ]
+    },
+    "preguntas": [
+      {
+        "pregunta": "Com es deia el Parlament rus?",
+        "opciones": [
+          "Duma",
+          "Soviet",
+          "Kadet"
+        ],
+        "correcta": 0
+      },
+      {
+        "pregunta": "Organització creada el 1919 per garantir la pau",
+        "opciones": [
+          "Triple Aliança",
+          "Soc. de Nacions",
+          "Duma"
+        ],
+        "correcta": 1
+      },
+      {
+        "pregunta": "Exèrcit dels bolxevics a la guerra civil",
+        "opciones": [
+          "Exèrcit Blanc",
+          "Triple Entesa",
+          "Exèrcit Roig"
+        ],
+        "correcta": 2
+      },
+      {
+        "pregunta": "Emigració de milions d'europeus al segle XIX",
+        "opciones": [
+          "Explosió blanca",
+          "Pau armada",
+          "Aculturació"
+        ],
+        "correcta": 0
+      },
+      {
+        "pregunta": "Colònia amb govern indígena, però defensa de la metròpoli",
+        "opciones": [
+          "De poblament",
+          "Protectorat",
+          "D'explotació"
+        ],
+        "correcta": 1
+      },
+      {
+        "pregunta": "Batalla del 1916 on els francesos van resistir mesos",
+        "opciones": [
+          "Tannenberg",
+          "Marne",
+          "Verdun"
+        ],
+        "correcta": 2
+      },
+      {
+        "pregunta": "Clima de tensió i cursa d'armaments abans del 1914",
+        "opciones": [
+          "Pau armada",
+          "Guerra total",
+          "Diktat"
+        ],
+        "correcta": 0
+      },
+      {
+        "pregunta": "Imposició de la cultura dels colonitzadors",
+        "opciones": [
+          "Imperialisme",
+          "Aculturació",
+          "Protectorat"
+        ],
+        "correcta": 1
+      },
+      {
+        "pregunta": "Tractat del 1918 entre Rússia i Alemanya",
+        "opciones": [
+          "Versalles",
+          "Sèvres",
+          "Brest-Litovsk"
+        ],
+        "correcta": 2
+      },
+      {
+        "pregunta": "Ciutat on va esclatar la revolució de febrer",
+        "opciones": [
+          "Petrograd",
+          "Moscou",
+          "Sarajevo"
+        ],
+        "correcta": 0
+      }
+    ],
+    "sonido": {
+      "preset": "revolucion",
+      "volumenMusica": 0.5,
+      "musica": {
+        "archivo": "audio/tipperary.mp3",
+        "titulo": "It's a Long, Long Way to Tipperary",
+        "interprete": "Intèrpret no indicat a Commons",
+        "anio": "1915",
+        "licencia": "Domini públic",
+        "fuente": "https://commons.wikimedia.org/wiki/File:It%27s_a_Long,_Long_Way_to_Tipperary_(1915).ogg"
+      }
+    },
+    "premio": {
+      "objetivo": 2400,
+      "tope": 300
+    }
+  },
+  "cronologia": {
+    "titulo": "El rellotge de la història",
+    "subtitulo": "Posa cada fet al seu lloc abans que s'acabi el temps: dels imperis colonials a la creació de l'URSS.",
+    "textoVictoria": "Cronologia completa!",
+    "textoDerrota": "S'ha acabat el temps",
+    "tiempoRonda": 45,
+    "instrucciones": {
+      "tactil": [
+        [
+          "☝",
+          "Arrossega cada fet fins a la seva data"
+        ],
+        [
+          "2×",
+          "O toca el fet i després el forat"
+        ],
+        [
+          "⏱",
+          "Cada error resta 3 segons"
+        ]
+      ],
+      "teclado": [
+        [
+          "🖱",
+          "Arrossega cada fet amb el ratolí fins a la seva data"
+        ],
+        [
+          "⇥",
+          "Tab per triar un fet i Enter per agafar-lo"
+        ],
+        [
+          "←→",
+          "Tria el forat amb les fletxes i prem Enter"
+        ]
+      ]
+    },
+    "rondas": [
+      {
+        "titulo": "L'era de l'imperialisme",
+        "eventos": [
+          {
+            "texto": "Comencen les guerres de l'Opi entre la Xina i els britànics",
+            "fecha": "1839",
+            "orden": 1839
+          },
+          {
+            "texto": "Guerra francoprussiana: Alsàcia i Lorena passen a Alemanya",
+            "fecha": "1871",
+            "orden": 1871
+          },
+          {
+            "texto": "Conferència de Berlín per repartir l'Àfrica",
+            "fecha": "1885",
+            "orden": 1885
+          },
+          {
+            "texto": "França i Anglaterra xoquen a Fashoda",
+            "fecha": "1898",
+            "orden": 1898
+          },
+          {
+            "texto": "Annexió de Bòsnia-Hercegovina a Àustria-Hongria",
+            "fecha": "1908",
+            "orden": 1908
+          }
+        ]
+      },
+      {
+        "titulo": "Cap a la guerra",
+        "eventos": [
+          {
+            "texto": "Triple Aliança: Alemanya, Àustria-Hongria i Itàlia",
+            "fecha": "1882",
+            "orden": 1882
+          },
+          {
+            "texto": "Primera Revolució Russa",
+            "fecha": "1905",
+            "orden": 1905
+          },
+          {
+            "texto": "Triple Entesa: França, Rússia i Regne Unit",
+            "fecha": "1907",
+            "orden": 1907
+          },
+          {
+            "texto": "Primera Guerra Balcànica",
+            "fecha": "1912",
+            "orden": 1912
+          },
+          {
+            "texto": "Atemptat de Sarajevo",
+            "fecha": "28/6/1914",
+            "orden": 1914.49
+          }
+        ]
+      },
+      {
+        "titulo": "La Gran Guerra",
+        "eventos": [
+          {
+            "texto": "Àustria declara la guerra a Sèrbia",
+            "fecha": "28/7/1914",
+            "orden": 1914.57
+          },
+          {
+            "texto": "Batalla del Marne",
+            "fecha": "Set. 1914",
+            "orden": 1914.7
+          },
+          {
+            "texto": "Batalles de Verdun i del Somme",
+            "fecha": "1916",
+            "orden": 1916
+          },
+          {
+            "texto": "Els Estats Units entren a la guerra",
+            "fecha": "1917",
+            "orden": 1917
+          },
+          {
+            "texto": "Alemanya firma l'armistici",
+            "fecha": "11/11/1918",
+            "orden": 1918.86
+          }
+        ]
+      },
+      {
+        "titulo": "De la revolució a la pau",
+        "eventos": [
+          {
+            "texto": "Manifestació a Petrograd: revolució de febrer",
+            "fecha": "23/2/1917",
+            "orden": 1917.15
+          },
+          {
+            "texto": "Presa del Palau d'Hivern: revolució d'octubre",
+            "fecha": "25/10/1917",
+            "orden": 1917.82
+          },
+          {
+            "texto": "Tractat de Brest-Litovsk",
+            "fecha": "1918",
+            "orden": 1918
+          },
+          {
+            "texto": "Tractat de Versalles i Societat de Nacions",
+            "fecha": "1919",
+            "orden": 1919
+          },
+          {
+            "texto": "Creació de l'URSS",
+            "fecha": "1922",
+            "orden": 1922
+          }
+        ]
+      }
+    ],
+    "premio": {
+      "objetivo": 3500,
+      "tope": 300
+    }
+  },
+  "clasifica": {
+    "titulo": "Classifica la notícia",
+    "subtitulo": "Envia cada targeta al seu grup tan ràpid com puguis. Tres rondes de 30 segons.",
+    "textoVictoria": "Classificació perfecta!",
+    "textoDerrota": "Cal repassar una mica...",
+    "tiempoRonda": 30,
+    "instrucciones": {
+      "tactil": [
+        [
+          "⇆",
+          "Llisca la targeta cap al seu grup"
+        ],
+        [
+          "☝",
+          "O fes servir els botons de sota"
+        ],
+        [
+          "×4",
+          "Els encerts seguits multipliquen els punts"
+        ]
+      ],
+      "teclado": [
+        [
+          "← →",
+          "Envia la targeta a l'esquerra o a la dreta"
+        ],
+        [
+          "🖱",
+          "També pots arrossegar-la o usar els botons"
+        ],
+        [
+          "×4",
+          "Els encerts seguits multipliquen els punts"
+        ]
+      ]
+    },
+    "rondas": [
+      {
+        "izquierda": "Causa econòmica",
+        "derecha": "Causa política",
+        "tarjetas": [
+          {
+            "texto": "Nous mercats",
+            "lado": "izquierda"
+          },
+          {
+            "texto": "Matèries primeres barates",
+            "lado": "izquierda"
+          },
+          {
+            "texto": "Invertir capitals",
+            "lado": "izquierda"
+          },
+          {
+            "texto": "Plantacions de cacau",
+            "lado": "izquierda"
+          },
+          {
+            "texto": "Prestigi internacional",
+            "lado": "derecha"
+          },
+          {
+            "texto": "Zones d'influència",
+            "lado": "derecha"
+          },
+          {
+            "texto": "Controlar ports i estrets",
+            "lado": "derecha"
+          },
+          {
+            "texto": "Frenar les potències rivals",
+            "lado": "derecha"
+          }
+        ]
+      },
+      {
+        "izquierda": "Millora",
+        "derecha": "Problema",
+        "tarjetas": [
+          {
+            "texto": "Vacunes",
+            "lado": "izquierda"
+          },
+          {
+            "texto": "Hospitals",
+            "lado": "izquierda"
+          },
+          {
+            "texto": "Ferrocarrils i ports",
+            "lado": "izquierda"
+          },
+          {
+            "texto": "Escoles",
+            "lado": "izquierda"
+          },
+          {
+            "texto": "Aculturació",
+            "lado": "derecha"
+          },
+          {
+            "texto": "Segregació racial",
+            "lado": "derecha"
+          },
+          {
+            "texto": "Ruïna dels artesans",
+            "lado": "derecha"
+          },
+          {
+            "texto": "Fronteres artificials",
+            "lado": "derecha"
+          }
+        ]
+      },
+      {
+        "izquierda": "Govern provisional",
+        "derecha": "Bolxevics",
+        "tarjetas": [
+          {
+            "texto": "Continuar la guerra",
+            "lado": "izquierda"
+          },
+          {
+            "texto": "Assemblea Constituent",
+            "lado": "izquierda"
+          },
+          {
+            "texto": "Kadets i esseristes",
+            "lado": "izquierda"
+          },
+          {
+            "texto": "Reprimir ocupacions de terres",
+            "lado": "izquierda"
+          },
+          {
+            "texto": "Pau amb Alemanya",
+            "lado": "derecha"
+          },
+          {
+            "texto": "Tot el poder als soviets",
+            "lado": "derecha"
+          },
+          {
+            "texto": "Guàrdia Roja",
+            "lado": "derecha"
+          },
+          {
+            "texto": "Fàbriques per als obrers",
+            "lado": "derecha"
+          }
+        ]
+      }
+    ],
+    "premio": {
+      "objetivo": 5000,
+      "tope": 300
+    }
+  }
+}

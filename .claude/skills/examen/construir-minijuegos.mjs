@@ -21,7 +21,7 @@ const errores = [], avisos = [];
 const req = (c, m) => { if (!c) errores.push(m); };
 // Minijuegos que se montan desde su plantilla. La carrera (datos "carrera") solo existe en 3D: ver más abajo.
 const JUEGOS = ['plataformas', 'cronologia', 'clasifica'];
-const ESCENAS = ['paris-1789', 'placa-base', 'industrial'];  // escenarios que saben dibujar carrera3d.html y plataformas.html
+const ESCENAS = ['paris-1789', 'placa-base', 'industrial', 'front-1918'];  // escenarios que saben dibujar carrera3d.html y plataformas.html
 
 const TEXTOS = ['jugar', 'pausa', 'continuar', 'reiniciar', 'record', 'tambienTactil', 'victoria', 'finPartida', 'guanyes', 'nuevoRecord',
   'repetir', 'volver', 'vidas', 'porta', 'ai', 'encerts', 'errors', 'objetos', 'ronda', 'temps', 'pistaCronoTactil', 'pistaCronoTeclado',
